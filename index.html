@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nar Kahve QR menü</title>
-<meta name="claude:search" content="Telefonda açılan örnek bir kafe QR menüsü. Kategoriler arasında gezinip ürün arayabilir, Türkçe ve İngilizce arasında geçiş yapabilirsiniz. Nar kırmızısı başlık, beyaz zemin ve fiyatlı ürün listesi; dijital menü, QR kod menüsü.">
+<meta name="claude:search" content="Telefonda açılan örnek bir kafe QR menüsü. Kategoriler arasında gezinip ürün arayabilir, Türkçe ve İngilizce arasında geçiş yapabilir, ürün ve mekân fotoğraflarını büyütebilirsiniz. Nar kırmızısı başlık, beyaz zemin ve fiyatlı ürün listesi; dijital menü, QR kod menüsü.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Rubik:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -74,20 +74,42 @@ main{padding-bottom:24px}
 .note{font-size:13px;color:var(--mute);margin:14px 0 0}
 section{padding-top:22px;scroll-margin-top:120px}
 section h2{font-size:30px;margin-bottom:4px}
-.item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.item{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--line)}
+.tx{flex:1;display:grid;gap:4px}
 .item b{font-weight:600;font-size:17px}
-.item p{margin:0;color:var(--mute);font-size:14px;grid-column:1}
-.price{font-weight:600;font-size:17px;color:var(--nar);white-space:nowrap;grid-row:1}
+.item p{margin:0;color:var(--mute);font-size:14px}
+.price{flex:none;font-weight:600;font-size:17px;color:var(--nar);white-space:nowrap}
+.th{flex:none;width:76px;height:76px;padding:0;border:0;border-radius:12px;overflow:hidden;cursor:zoom-in;background:var(--nar2)}
+.th img,.gal img{width:100%;height:100%;object-fit:cover;display:block}
 :root:not([data-theme=light]) .price{color:light-dark(var(--nar),#ff8a9c)}
-.tags{display:flex;gap:6px;flex-wrap:wrap;grid-column:1}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.galh{display:flex;justify-content:space-between;align-items:end;gap:8px}
+.galh div{display:flex;gap:6px}
+.galh button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:18px}
+.gal{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:12px;padding-bottom:4px;scrollbar-width:none}
+.gal::-webkit-scrollbar{display:none}
+.gal figure{flex:0 0 86%;max-width:420px;margin:0;scroll-snap-align:start;border-radius:14px;overflow:hidden;aspect-ratio:400/260;position:relative;cursor:zoom-in}
+.gal figcaption{position:absolute;left:10px;bottom:10px;background:rgba(0,0,0,.55);color:#fff;font-size:13px;padding:3px 9px;border-radius:99px}
+dialog{border:0;border-radius:18px;padding:0;width:min(92vw,460px);background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgba(0,0,0,.6)}
+dialog img{width:100%;display:block;aspect-ratio:auto}
+dialog .db{padding:14px 16px 16px;display:grid;gap:4px}
+dialog .db b{font-size:19px}
+dialog .db p{margin:0;color:var(--mute)}
+dialog .x{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:22px;cursor:pointer}
 .tags span{font-size:13px;padding:2px 8px;border-radius:6px;background:var(--nar2)}
 .tags .pop{background:var(--gold);color:#2a1a00}
 .empty{padding:30px 0;color:var(--mute);text-align:center}
 </style>
 <main class="wrap">
   <p class="note" id="note">Örnek menü: işletme, ürünler ve fiyatlar temsilidir.</p>
+  <section id="mekan" aria-label="Mekânımız">
+    <div class="galh"><h2 id="galT">Mekânımız</h2><div><button id="gp" aria-label="Önceki">‹</button><button id="gn" aria-label="Sonraki">›</button></div></div>
+    <div class="gal" id="gal"></div>
+  </section>
   <div id="menu"></div>
 </main>
+<dialog id="dlg"><button class="x" id="dx" aria-label="Kapat">×</button><img id="di" alt=""><div class="db"><b id="dn"></b><p id="dd"></p><span class="price" id="dp"></span></div></dialog>
 
 <style>
 footer{background:var(--nar);color:#fff;margin-top:10px}
@@ -111,19 +133,19 @@ footer p{margin:0;font-size:15px;opacity:.92}
 {
 const M=[
  {id:"sicak",tr:"Sıcak içecekler",en:"Hot drinks",items:[
-  ["Çay","Tea","İnce belli bardakta demlik çay","Brewed tea in a tulip glass",30,["pop"]],
-  ["Menengiç kahvesi","Menengiç coffee","Yöresel, sütle pişirilmiş","Local terebinth coffee cooked with milk",140,["pop"]],
-  ["Türk kahvesi","Turkish coffee","Lokum ile","Served with Turkish delight",120,[]],
+  ["Çay","Tea","İnce belli bardakta demlik çay","Brewed tea in a tulip glass",30,["pop"],"img/cay.svg"],
+  ["Menengiç kahvesi","Menengiç coffee","Yöresel, sütle pişirilmiş","Local terebinth coffee cooked with milk",140,["pop"],"img/menengic.svg"],
+  ["Türk kahvesi","Turkish coffee","Lokum ile","Served with Turkish delight",120,[],"img/turkkahvesi.svg"],
   ["Filtre kahve","Filter coffee","Günün çekirdeği","Bean of the day",130,[]],
-  ["Latte","Latte","Espresso ve sıcak süt","Espresso with steamed milk",160,[]],
+  ["Latte","Latte","Espresso ve sıcak süt","Espresso with steamed milk",160,[],"img/latte.svg"],
   ["Salep","Salep","Tarçınla","With cinnamon",150,["new"]]]},
  {id:"soguk",tr:"Soğuk içecekler",en:"Cold drinks",items:[
   ["Ice latte","Iced latte","Buzlu espresso ve süt","Espresso and milk over ice",170,[]],
-  ["Ev yapımı limonata","Homemade lemonade","Taze nane ile","With fresh mint",120,["veg"]],
-  ["Dut şerbeti","Mulberry sherbet","Diyarbakır usulü","Diyarbakır style",110,["pop","veg"]],
+  ["Ev yapımı limonata","Homemade lemonade","Taze nane ile","With fresh mint",120,["veg"],"img/limonata.svg"],
+  ["Dut şerbeti","Mulberry sherbet","Diyarbakır usulü","Diyarbakır style",110,["pop","veg"],"img/dut.svg"],
   ["Ayran","Ayran","Yayık ayranı","Churned yoghurt drink",50,["veg"]]]},
  {id:"kahvalti",tr:"Kahvaltı",en:"Breakfast",items:[
-  ["Serpme kahvaltı (2 kişilik)","Breakfast spread (for 2)","Peynirler, zeytin, bal-kaymak, yumurta, sınırsız çay","Cheeses, olives, honey & cream, eggs, unlimited tea",700,["pop"]],
+  ["Serpme kahvaltı (2 kişilik)","Breakfast spread (for 2)","Peynirler, zeytin, bal-kaymak, yumurta, sınırsız çay","Cheeses, olives, honey & cream, eggs, unlimited tea",700,["pop"],"img/kahvalti.svg"],
   ["Menemen","Menemen","Domates, biber, yumurta","Tomato, pepper and egg",170,["veg"]],
   ["Kavurmalı yumurta","Eggs with kavurma","Sahanda","Pan-fried",230,[]]]},
  {id:"atistirmalik",tr:"Tost ve atıştırmalık",en:"Toasts & snacks",items:[
@@ -131,17 +153,19 @@ const M=[
   ["Karışık tost","Mixed toast","Sucuk ve kaşar","Sucuk and cheese",180,[]],
   ["Patates kızartması","French fries","Porsiyon","Portion",110,["veg"]]]},
  {id:"tatli",tr:"Tatlılar",en:"Desserts",items:[
-  ["Künefe","Künefe","Antep fıstıklı, sıcak","Hot, with pistachio",220,["pop"]],
+  ["Künefe","Künefe","Antep fıstıklı, sıcak","Hot, with pistachio",220,["pop"],"img/kunefe.svg"],
   ["Burma kadayıf","Burma kadayıf","Cevizli","With walnuts",200,[]],
   ["San Sebastian","San Sebastian","Çikolata sosuyla","With chocolate sauce",210,["new"]]]}
 ];
-const T={tr:{pop:"Popüler",veg:"Vejetaryen",new:"Yeni",ph:"Menüde ara: latte, menemen…",none:"Aradığınız ürün bulunamadı.",open:"Açık · 08:00–24:00",tag:"Kahve, kahvaltı ve ev yapımı tatlılar",note:"Örnek menü: işletme, ürünler ve fiyatlar temsilidir.",fT:"Paket sipariş",fX:"Masadan kalkmadan ya da evden sipariş vermek için WhatsApp'tan yazın.",wa:"WhatsApp ile sipariş ver",addr:"Örnek Mah. Kafe Sk. No:1, Diyarbakır · Her gün 08:00–24:00",cr:"QR menü tasarımı: Hamza SEVER"},
- en:{pop:"Popular",veg:"Vegetarian",new:"New",ph:"Search: latte, menemen…",none:"No matching items.",open:"Open · 08:00–24:00",tag:"Coffee, breakfast and homemade desserts",note:"Sample menu: business, items and prices are illustrative.",fT:"Takeaway",fX:"Message us on WhatsApp to order from your table or from home.",wa:"Order on WhatsApp",addr:"Örnek Mah. Kafe Sk. No:1, Diyarbakır · Daily 08:00–24:00",cr:"QR menu design: Hamza SEVER"}};
+const G=[["img/mekan-cephe.svg","Giriş","Entrance"],["img/mekan-ic.svg","İç salon","Indoor hall"],["img/mekan-avlu.svg","Avlu","Courtyard"]];
+const T={tr:{pop:"Popüler",veg:"Vejetaryen",new:"Yeni",ph:"Menüde ara: latte, menemen…",none:"Aradığınız ürün bulunamadı.",open:"Açık · 08:00–24:00",tag:"Kahve, kahvaltı ve ev yapımı tatlılar",note:"Örnek menü: işletme, ürünler ve fiyatlar temsilidir.",fT:"Paket sipariş",fX:"Masadan kalkmadan ya da evden sipariş vermek için WhatsApp'tan yazın.",wa:"WhatsApp ile sipariş ver",addr:"Örnek Mah. Kafe Sk. No:1, Diyarbakır · Her gün 08:00–24:00",cr:"QR menü tasarımı: Hamza SEVER",gal:"Mekânımız"},
+ en:{pop:"Popular",veg:"Vegetarian",new:"New",ph:"Search: latte, menemen…",none:"No matching items.",open:"Open · 08:00–24:00",tag:"Coffee, breakfast and homemade desserts",note:"Sample menu: business, items and prices are illustrative.",fT:"Takeaway",fX:"Message us on WhatsApp to order from your table or from home.",wa:"Order on WhatsApp",addr:"Örnek Mah. Kafe Sk. No:1, Diyarbakır · Daily 08:00–24:00",cr:"QR menu design: Hamza SEVER",gal:"Our place"}};
 let L="tr";
 try{L=localStorage.getItem("menuLang")||"tr"}catch(e){}
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const tl=s=>s.toLocaleLowerCase("tr");
+const idx={};
 function render(){
  const t=T[L],q=tl($("q").value.trim());
  const isTr=L==="tr";
@@ -149,9 +173,11 @@ function render(){
  M.forEach(c=>{
   const rows=c.items.filter(i=>!q||tl(i[0]+" "+i[1]+" "+i[2]+" "+i[3]).includes(q));
   if(!rows.length)return;any=true;
-  html+=`<section id="${c.id}"><h2>${esc(isTr?c.tr:c.en)}</h2>`+rows.map(i=>`<div class="item"><b>${esc(isTr?i[0]:i[1])}</b><span class="price">${i[4]} ₺</span><p>${esc(isTr?i[2]:i[3])}</p>${i[5].length?`<div class="tags">${i[5].map(g=>`<span class="${g==="pop"?"pop":""}">${t[g]}</span>`).join("")}</div>`:""}</div>`).join("")+`</section>`;
+  html+=`<section id="${c.id}"><h2>${esc(isTr?c.tr:c.en)}</h2>`+rows.map(i=>{const k=c.id+c.items.indexOf(i);idx[k]=i;const nm=esc(isTr?i[0]:i[1]);return `<div class="item">${i[6]?`<button class="th" data-k="${k}" aria-label="${nm} fotoğrafı"><img src="${esc(i[6])}" alt="${nm}" loading="lazy"></button>`:""}<div class="tx"><b>${nm}</b><p>${esc(isTr?i[2]:i[3])}</p>${i[5].length?`<div class="tags">${i[5].map(g=>`<span class="${g==="pop"?"pop":""}">${t[g]}</span>`).join("")}</div>`:""}</div><span class="price">${i[4]} ₺</span></div>`}).join("")+`</section>`;
  });
  $("menu").innerHTML=any?html:`<p class="empty">${t.none}</p>`;
+ $("mekan").hidden=!!q;$("galT").textContent=t.gal;
+ $("gal").innerHTML=G.map((g,n)=>`<figure data-g="${n}"><img src="${esc(g[0])}" alt="${esc(isTr?g[1]:g[2])}" loading="lazy"><figcaption>${esc(isTr?g[1]:g[2])}</figcaption></figure>`).join("");
  $("cats").innerHTML=M.map((c,n)=>`<a href="#${c.id}" class="${n===0?"on":""}">${esc(isTr?c.tr:c.en)}</a>`).join("");
  $("q").placeholder=t.ph;$("openTxt").textContent=t.open;$("tag").textContent=t.tag;$("note").textContent=t.note;
  $("fTitle").textContent=t.fT;$("fTxt").textContent=t.fX;$("wa").textContent=t.wa;$("addr").textContent=t.addr;$("credit").textContent=t.cr;
@@ -174,8 +200,15 @@ function watch(){
  io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){
   document.querySelectorAll(".cats a").forEach(a=>{const on=a.getAttribute("href")==="#"+en.target.id;a.classList.toggle("on",on);if(on)a.scrollIntoView({block:"nearest",inline:"center"})});
  }})},{rootMargin:"-130px 0px -65% 0px"});
- document.querySelectorAll("main section").forEach(s=>io.observe(s));
+ document.querySelectorAll("#menu section").forEach(s=>io.observe(s));
 }
+function show(src,n,d,p){$("di").src=src;$("di").alt=n;$("dn").textContent=n;$("dd").textContent=d||"";$("dp").textContent=p||"";const dl=$("dlg");if(dl.showModal)dl.showModal();else dl.setAttribute("open","")}
+$("menu").addEventListener("click",e=>{const b=e.target.closest(".th");if(!b)return;const i=idx[b.dataset.k],tr=L==="tr";show(i[6],tr?i[0]:i[1],tr?i[2]:i[3],i[4]+" ₺")});
+$("gal").addEventListener("click",e=>{const f=e.target.closest("figure");if(!f)return;const g=G[f.dataset.g];show(g[0],L==="tr"?g[1]:g[2])});
+$("dx").addEventListener("click",()=>$("dlg").close());
+$("dlg").addEventListener("click",e=>{if(e.target===$("dlg"))$("dlg").close()});
+const step=d=>{const g=$("gal");g.scrollBy({left:d*g.clientWidth*.86,behavior:"smooth"})};
+$("gp").addEventListener("click",()=>step(-1));$("gn").addEventListener("click",()=>step(1));
 render();
 }
 </script>
