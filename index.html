@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nar Kahve QR menü</title>
+<meta name="claude:search" content="Telefonda açılan örnek bir kafe QR menüsü. Kategoriler arasında gezinip ürün arayabilir, Türkçe ve İngilizce arasında geçiş yapabilirsiniz. Nar kırmızısı başlık, beyaz zemin ve fiyatlı ürün listesi; dijital menü, QR kod menüsü.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Rubik:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141112);--ink:light-dark(#1d1718,#f3ecec);--mute:light-dark(#6b6062,#a99c9e);--line:light-dark(#eee6e6,#2b2425);--nar:#9e1b32;--nar2:light-dark(#fbeef0,#2a1519);--gold:#e2a23b;--card:light-dark(#ffffff,#1b1617)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1.05;margin:0}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--nar);color:#fff;position:relative;overflow:hidden}
+header .wrap{padding-top:22px;padding-bottom:26px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:end}
+header h1{font-size:44px}
+header p{margin:6px 0 0;opacity:.9;font-size:15px}
+.top{display:flex;justify-content:space-between;align-items:center;grid-column:1/-1}
+.open{display:inline-flex;gap:6px;align-items:center;font-size:14px;background:rgba(255,255,255,.14);padding:6px 12px;border-radius:99px}
+.open i{width:8px;height:8px;border-radius:50%;background:#7ee08a}
+.lang{display:flex;background:rgba(0,0,0,.2);border-radius:99px;padding:3px}
+.lang button{border:0;background:none;color:#fff;min-width:44px;height:36px;border-radius:99px;cursor:pointer;font-weight:500}
+.lang button[aria-pressed=true]{background:#fff;color:var(--nar)}
+header svg{width:120px;height:auto}
+</style>
+<header>
+  <div class="wrap">
+    <div class="top">
+      <span class="open"><i></i><span id="openTxt">Açık · 08:00–24:00</span></span>
+      <div class="lang" role="group" aria-label="Dil">
+        <button id="tr" aria-pressed="true">TR</button><button id="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+    <div>
+      <h1>Nar Kahve</h1>
+      <p id="tag">Kahve, kahvaltı ve ev yapımı tatlılar</p>
+    </div>
+    <svg viewBox="0 0 120 120" aria-hidden="true">
+      <circle cx="60" cy="66" r="44" fill="#c8243f"/>
+      <path d="M58 22c-2-8 4-12 10-12-1 6-4 10-10 12z" fill="#f2c45a"/>
+      <path d="M48 24h24l-4 10H52z" fill="#7d1427"/>
+      <circle cx="46" cy="70" r="5" fill="#fff" opacity=".85"/><circle cx="60" cy="62" r="5" fill="#fff" opacity=".85"/><circle cx="74" cy="72" r="5" fill="#fff" opacity=".85"/><circle cx="54" cy="84" r="5" fill="#fff" opacity=".85"/><circle cx="68" cy="88" r="5" fill="#fff" opacity=".85"/>
+    </svg>
+  </div>
+</header>
+
+<style>
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.search{padding-top:12px}
+.search input{width:100%;height:46px;border:1px solid var(--line);border-radius:12px;padding:0 14px;font-size:16px;background:var(--card)}
+.cats{display:flex;gap:8px;overflow-x:auto;padding:10px 16px 12px;scrollbar-width:none;max-width:720px;margin:0 auto}
+.cats::-webkit-scrollbar{display:none}
+.cats a{flex:none;text-decoration:none;color:var(--ink);border:1px solid var(--line);padding:0 16px;height:40px;display:inline-flex;align-items:center;border-radius:99px;font-size:15px;white-space:nowrap}
+.cats a.on{background:var(--nar);border-color:var(--nar);color:#fff}
+</style>
+<div class="bar">
+  <div class="wrap search"><input id="q" type="search" placeholder="Menüde ara: latte, menemen…" aria-label="Menüde ara"></div>
+  <nav class="cats" id="cats" aria-label="Kategoriler"></nav>
+</div>
+
+<style>
+main{padding-bottom:24px}
+.note{font-size:13px;color:var(--mute);margin:14px 0 0}
+section{padding-top:22px;scroll-margin-top:120px}
+section h2{font-size:30px;margin-bottom:4px}
+.item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.item b{font-weight:600;font-size:17px}
+.item p{margin:0;color:var(--mute);font-size:14px;grid-column:1}
+.price{font-weight:600;font-size:17px;color:var(--nar);white-space:nowrap;grid-row:1}
+:root:not([data-theme=light]) .price{color:light-dark(var(--nar),#ff8a9c)}
+.tags{display:flex;gap:6px;flex-wrap:wrap;grid-column:1}
+.tags span{font-size:13px;padding:2px 8px;border-radius:6px;background:var(--nar2)}
+.tags .pop{background:var(--gold);color:#2a1a00}
+.empty{padding:30px 0;color:var(--mute);text-align:center}
+</style>
+<main class="wrap">
+  <p class="note" id="note">Örnek menü: işletme, ürünler ve fiyatlar temsilidir.</p>
+  <div id="menu"></div>
+</main>
+
+<style>
+footer{background:var(--nar);color:#fff;margin-top:10px}
+footer .wrap{padding-top:24px;padding-bottom:28px;display:grid;gap:14px}
+footer h2{font-size:26px}
+footer p{margin:0;font-size:15px;opacity:.92}
+.wa{display:flex;align-items:center;justify-content:center;gap:8px;height:50px;border-radius:12px;background:#fff;color:var(--nar);text-decoration:none;font-weight:600}
+.credit{font-size:13px;opacity:.8;border-top:1px solid rgba(255,255,255,.25);padding-top:12px}
+</style>
+<footer>
+  <div class="wrap">
+    <h2 id="fTitle">Paket sipariş</h2>
+    <p id="fTxt">Masadan kalkmadan ya da evden sipariş vermek için WhatsApp'tan yazın.</p>
+    <a class="wa" id="wa" href="https://wa.me/900000000000">WhatsApp ile sipariş ver</a>
+    <p id="addr">Örnek Mah. Kafe Sk. No:1, Diyarbakır · Her gün 08:00–24:00</p>
+    <p class="credit" id="credit">QR menü tasarımı: Hamza SEVER</p>
+  </div>
+</footer>
+
+<script>
+{
+const M=[
+ {id:"sicak",tr:"Sıcak içecekler",en:"Hot drinks",items:[
+  ["Çay","Tea","İnce belli bardakta demlik çay","Brewed tea in a tulip glass",30,["pop"]],
+  ["Menengiç kahvesi","Menengiç coffee","Yöresel, sütle pişirilmiş","Local terebinth coffee cooked with milk",140,["pop"]],
+  ["Türk kahvesi","Turkish coffee","Lokum ile","Served with Turkish delight",120,[]],
+  ["Filtre kahve","Filter coffee","Günün çekirdeği","Bean of the day",130,[]],
+  ["Latte","Latte","Espresso ve sıcak süt","Espresso with steamed milk",160,[]],
+  ["Salep","Salep","Tarçınla","With cinnamon",150,["new"]]]},
+ {id:"soguk",tr:"Soğuk içecekler",en:"Cold drinks",items:[
+  ["Ice latte","Iced latte","Buzlu espresso ve süt","Espresso and milk over ice",170,[]],
+  ["Ev yapımı limonata","Homemade lemonade","Taze nane ile","With fresh mint",120,["veg"]],
+  ["Dut şerbeti","Mulberry sherbet","Diyarbakır usulü","Diyarbakır style",110,["pop","veg"]],
+  ["Ayran","Ayran","Yayık ayranı","Churned yoghurt drink",50,["veg"]]]},
+ {id:"kahvalti",tr:"Kahvaltı",en:"Breakfast",items:[
+  ["Serpme kahvaltı (2 kişilik)","Breakfast spread (for 2)","Peynirler, zeytin, bal-kaymak, yumurta, sınırsız çay","Cheeses, olives, honey & cream, eggs, unlimited tea",700,["pop"]],
+  ["Menemen","Menemen","Domates, biber, yumurta","Tomato, pepper and egg",170,["veg"]],
+  ["Kavurmalı yumurta","Eggs with kavurma","Sahanda","Pan-fried",230,[]]]},
+ {id:"atistirmalik",tr:"Tost ve atıştırmalık",en:"Toasts & snacks",items:[
+  ["Kaşarlı tost","Cheese toast","Patates kızartmasıyla","With fries",150,["veg"]],
+  ["Karışık tost","Mixed toast","Sucuk ve kaşar","Sucuk and cheese",180,[]],
+  ["Patates kızartması","French fries","Porsiyon","Portion",110,["veg"]]]},
+ {id:"tatli",tr:"Tatlılar",en:"Desserts",items:[
+  ["Künefe","Künefe","Antep fıstıklı, sıcak","Hot, with pistachio",220,["pop"]],
+  ["Burma kadayıf","Burma kadayıf","Cevizli","With walnuts",200,[]],
+  ["San Sebastian","San Sebastian","Çikolata sosuyla","With chocolate sauce",210,["new"]]]}
+];
+const T={tr:{pop:"Popüler",veg:"Vejetaryen",new:"Yeni",ph:"Menüde ara: latte, menemen…",none:"Aradığınız ürün bulunamadı.",open:"Açık · 08:00–24:00",tag:"Kahve, kahvaltı ve ev yapımı tatlılar",note:"Örnek menü: işletme, ürünler ve fiyatlar temsilidir.",fT:"Paket sipariş",fX:"Masadan kalkmadan ya da evden sipariş vermek için WhatsApp'tan yazın.",wa:"WhatsApp ile sipariş ver",addr:"Örnek Mah. Kafe Sk. No:1, Diyarbakır · Her gün 08:00–24:00",cr:"QR menü tasarımı: Hamza SEVER"},
+ en:{pop:"Popular",veg:"Vegetarian",new:"New",ph:"Search: latte, menemen…",none:"No matching items.",open:"Open · 08:00–24:00",tag:"Coffee, breakfast and homemade desserts",note:"Sample menu: business, items and prices are illustrative.",fT:"Takeaway",fX:"Message us on WhatsApp to order from your table or from home.",wa:"Order on WhatsApp",addr:"Örnek Mah. Kafe Sk. No:1, Diyarbakır · Daily 08:00–24:00",cr:"QR menu design: Hamza SEVER"}};
+let L="tr";
+try{L=localStorage.getItem("menuLang")||"tr"}catch(e){}
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const tl=s=>s.toLocaleLowerCase("tr");
+function render(){
+ const t=T[L],q=tl($("q").value.trim());
+ const isTr=L==="tr";
+ let html="",any=false;
+ M.forEach(c=>{
+  const rows=c.items.filter(i=>!q||tl(i[0]+" "+i[1]+" "+i[2]+" "+i[3]).includes(q));
+  if(!rows.length)return;any=true;
+  html+=`<section id="${c.id}"><h2>${esc(isTr?c.tr:c.en)}</h2>`+rows.map(i=>`<div class="item"><b>${esc(isTr?i[0]:i[1])}</b><span class="price">${i[4]} ₺</span><p>${esc(isTr?i[2]:i[3])}</p>${i[5].length?`<div class="tags">${i[5].map(g=>`<span class="${g==="pop"?"pop":""}">${t[g]}</span>`).join("")}</div>`:""}</div>`).join("")+`</section>`;
+ });
+ $("menu").innerHTML=any?html:`<p class="empty">${t.none}</p>`;
+ $("cats").innerHTML=M.map((c,n)=>`<a href="#${c.id}" class="${n===0?"on":""}">${esc(isTr?c.tr:c.en)}</a>`).join("");
+ $("q").placeholder=t.ph;$("openTxt").textContent=t.open;$("tag").textContent=t.tag;$("note").textContent=t.note;
+ $("fTitle").textContent=t.fT;$("fTxt").textContent=t.fX;$("wa").textContent=t.wa;$("addr").textContent=t.addr;$("credit").textContent=t.cr;
+ $("tr").setAttribute("aria-pressed",isTr);$("en").setAttribute("aria-pressed",!isTr);
+ document.documentElement.lang=L;
+ watch();
+}
+function setLang(l){L=l;try{localStorage.setItem("menuLang",l)}catch(e){}render()}
+$("tr").addEventListener("click",()=>setLang("tr"));
+$("en").addEventListener("click",()=>setLang("en"));
+$("q").addEventListener("input",render);
+$("cats").addEventListener("click",e=>{
+ const a=e.target.closest("a");if(!a)return;e.preventDefault();
+ const s=document.getElementById(a.getAttribute("href").slice(1));
+ if(s)s.scrollIntoView({behavior:"smooth",block:"start"});
+});
+let io;
+function watch(){
+ if(io)io.disconnect();
+ io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){
+  document.querySelectorAll(".cats a").forEach(a=>{const on=a.getAttribute("href")==="#"+en.target.id;a.classList.toggle("on",on);if(on)a.scrollIntoView({block:"nearest",inline:"center"})});
+ }})},{rootMargin:"-130px 0px -65% 0px"});
+ document.querySelectorAll("main section").forEach(s=>io.observe(s));
+}
+render();
+}
+</script>
+</body>
+</html>
