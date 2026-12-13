@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nar Kahve QR menü</title>
-<meta name="claude:search" content="Telefonda açılan örnek bir kafe QR menüsü. Kategoriler arasında gezinip ürün arayabilir, Türkçe ve İngilizce arasında geçiş yapabilir, ürün ve mekân fotoğraflarını büyütebilirsiniz. Nar kırmızısı başlık, beyaz zemin ve fiyatlı ürün listesi; dijital menü, QR kod menüsü.">
+<meta name="claude:search" content="Telefonda açılan örnek bir kafe QR menüsü. Kategoriler arasında gezinip ürün arayabilir, Türkçe ve İngilizce arasında geçiş yapabilir, ürün ve mekân fotoğraflarını büyütebilir, kampanyaları görebilirsiniz. Nar kırmızısı başlık, beyaz zemin ve fiyatlı ürün listesi; dijital menü, QR kod menüsü.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Rubik:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -83,6 +83,11 @@ section h2{font-size:30px;margin-bottom:4px}
 .th img,.gal img{width:100%;height:100%;object-fit:cover;display:block}
 :root:not([data-theme=light]) .price{color:light-dark(var(--nar),#ff8a9c)}
 .tags{display:flex;gap:6px;flex-wrap:wrap}
+.promo{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:14px;scrollbar-width:none}
+.promo::-webkit-scrollbar{display:none}
+.promo div{flex:0 0 82%;max-width:380px;scroll-snap-align:start;background:var(--gold);color:#2a1a00;border-radius:14px;padding:14px 16px;display:grid;gap:2px}
+.promo div:nth-child(2){background:var(--nar);color:#fff}
+.promo b{font-size:17px}.promo span{font-size:14px;opacity:.9}
 .galh{display:flex;justify-content:space-between;align-items:end;gap:8px}
 .galh div{display:flex;gap:6px}
 .galh button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:18px}
@@ -103,6 +108,7 @@ dialog .x{position:absolute;top:10px;right:10px;width:44px;height:44px;border-ra
 </style>
 <main class="wrap">
   <p class="note" id="note">Örnek menü: işletme, ürünler ve fiyatlar temsilidir.</p>
+  <div class="promo" id="promo" aria-label="Kampanyalar"></div>
   <section id="mekan" aria-label="Mekânımız">
     <div class="galh"><h2 id="galT">Mekânımız</h2><div><button id="gp" aria-label="Önceki">‹</button><button id="gn" aria-label="Sonraki">›</button></div></div>
     <div class="gal" id="gal"></div>
@@ -158,6 +164,7 @@ const M=[
   ["San Sebastian","San Sebastian","Çikolata sosuyla","With chocolate sauce",210,["new"]]]}
 ];
 const G=[["img/mekan-cephe.svg","Giriş","Entrance"],["img/mekan-ic.svg","İç salon","Indoor hall"],["img/mekan-avlu.svg","Avlu","Courtyard"]];
+const P=[["Sabah kampanyası","Morning deal","Hafta içi 08:00–11:00 kahve + tatlı 250 ₺","Weekdays 08:00–11:00 coffee + dessert 250 ₺"],["Öğrencilere %10 indirim","10% off for students","Öğrenci kartını kasada göstermen yeterli","Just show your student card at the till"],["Bugünün tatlısı: Künefe","Today's dessert: Künefe","Çay ikramıyla","Served with free tea"]];
 const T={tr:{pop:"Popüler",veg:"Vejetaryen",new:"Yeni",ph:"Menüde ara: latte, menemen…",none:"Aradığınız ürün bulunamadı.",open:"Açık · 08:00–24:00",tag:"Kahve, kahvaltı ve ev yapımı tatlılar",note:"Örnek menü: işletme, ürünler ve fiyatlar temsilidir.",fT:"Paket sipariş",fX:"Masadan kalkmadan ya da evden sipariş vermek için WhatsApp'tan yazın.",wa:"WhatsApp ile sipariş ver",addr:"Örnek Mah. Kafe Sk. No:1, Diyarbakır · Her gün 08:00–24:00",cr:"QR menü tasarımı: Hamza SEVER",gal:"Mekânımız"},
  en:{pop:"Popular",veg:"Vegetarian",new:"New",ph:"Search: latte, menemen…",none:"No matching items.",open:"Open · 08:00–24:00",tag:"Coffee, breakfast and homemade desserts",note:"Sample menu: business, items and prices are illustrative.",fT:"Takeaway",fX:"Message us on WhatsApp to order from your table or from home.",wa:"Order on WhatsApp",addr:"Örnek Mah. Kafe Sk. No:1, Diyarbakır · Daily 08:00–24:00",cr:"QR menu design: Hamza SEVER",gal:"Our place"}};
 let L="tr";
@@ -176,7 +183,8 @@ function render(){
   html+=`<section id="${c.id}"><h2>${esc(isTr?c.tr:c.en)}</h2>`+rows.map(i=>{const k=c.id+c.items.indexOf(i);idx[k]=i;const nm=esc(isTr?i[0]:i[1]);return `<div class="item">${i[6]?`<button class="th" data-k="${k}" aria-label="${nm} fotoğrafı"><img src="${esc(i[6])}" alt="${nm}" loading="lazy"></button>`:""}<div class="tx"><b>${nm}</b><p>${esc(isTr?i[2]:i[3])}</p>${i[5].length?`<div class="tags">${i[5].map(g=>`<span class="${g==="pop"?"pop":""}">${t[g]}</span>`).join("")}</div>`:""}</div><span class="price">${i[4]} ₺</span></div>`}).join("")+`</section>`;
  });
  $("menu").innerHTML=any?html:`<p class="empty">${t.none}</p>`;
- $("mekan").hidden=!!q;$("galT").textContent=t.gal;
+ $("mekan").hidden=!!q;$("promo").hidden=!!q;
+ $("promo").innerHTML=P.map(x=>`<div><b>${esc(isTr?x[0]:x[1])}</b><span>${esc(isTr?x[2]:x[3])}</span></div>`).join("");$("galT").textContent=t.gal;
  $("gal").innerHTML=G.map((g,n)=>`<figure data-g="${n}"><img src="${esc(g[0])}" alt="${esc(isTr?g[1]:g[2])}" loading="lazy"><figcaption>${esc(isTr?g[1]:g[2])}</figcaption></figure>`).join("");
  $("cats").innerHTML=M.map((c,n)=>`<a href="#${c.id}" class="${n===0?"on":""}">${esc(isTr?c.tr:c.en)}</a>`).join("");
  $("q").placeholder=t.ph;$("openTxt").textContent=t.open;$("tag").textContent=t.tag;$("note").textContent=t.note;
