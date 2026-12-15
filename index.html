@@ -2,223 +2,487 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nar Kahve QR menü</title>
-<meta name="claude:search" content="Telefonda açılan örnek bir kafe QR menüsü. Kategoriler arasında gezinip ürün arayabilir, Türkçe ve İngilizce arasında geçiş yapabilir, ürün ve mekân fotoğraflarını büyütebilir, kampanyaları görebilirsiniz. Nar kırmızısı başlık, beyaz zemin ve fiyatlı ürün listesi; dijital menü, QR kod menüsü.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nar Kahve · QR Menü</title>
+<meta name="claude:search" content="Telefonda açılan, fotoğraflı ve fiyatlı örnek bir kafe QR menüsü. Kategoriler arasında gezilir, ürün aranır, Türkçe ve İngilizce arasında geçilir, ürünler bir listeye eklenip garsona gösterilir. Nar kırmızısı tonlar, kilim üstünde çay fotoğraflı kapak; dijital menü, QR kod menüsü.">
+<meta name="description" content="Nar Kahve dijital menüsü: fotoğraflı ürünler, fiyatlar, kampanyalar. Türkçe ve İngilizce.">
+<meta name="theme-color" content="#7d1427">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Ccircle cx='60' cy='68' r='44' fill='%23c8243f'/%3E%3Cpath d='M47 26h26l-4 11H51z' fill='%237d1427'/%3E%3C/svg%3E">
+<meta property="og:title" content="Nar Kahve · QR Menü">
+<meta property="og:description" content="Fotoğraflı, fiyatlı, iki dilli dijital menü örneği.">
+<meta property="og:image" content="img/hero.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Rubik:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Rubik:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141112);--ink:light-dark(#1d1718,#f3ecec);--mute:light-dark(#6b6062,#a99c9e);--line:light-dark(#eee6e6,#2b2425);--nar:#9e1b32;--nar2:light-dark(#fbeef0,#2a1519);--gold:#e2a23b;--card:light-dark(#ffffff,#1b1617)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#faf7f4,#121011);
+  --card:light-dark(#ffffff,#1b1718);
+  --ink:light-dark(#1f1a1b,#f2ecec);
+  --mute:light-dark(#6f6466,#a79b9d);
+  --line:light-dark(#ece4e2,#2a2324);
+  --nar:#9e1b32;
+  --nar-d:#7d1427;
+  --nar-soft:light-dark(#f8e9ec,#2b161a);
+  --price:light-dark(#9e1b32,#ff8fa1);
+  --gold:#e7a83e;
+  --r:16px;
+  --shadow:0 1px 2px rgba(0,0,0,.05),0 6px 20px rgba(60,20,25,.08);
+}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip}
-h1,h2{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1.05;margin:0}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.1;margin:0;letter-spacing:-.01em}
 button,input{font:inherit;color:inherit}
-:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button{cursor:pointer}
+img{display:block;max-width:100%}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:8px}
 .wrap{max-width:720px;margin:0 auto;padding:0 16px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* ---------- Kapak ---------- */
+.hero{position:relative;color:#fff;min-height:300px;display:flex;align-items:flex-end;isolation:isolate;overflow:hidden}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(20,6,9,.55) 0%,rgba(20,6,9,.15) 35%,rgba(60,8,18,.85) 100%)}
+.hero .wrap{width:100%;padding-top:14px;padding-bottom:22px;display:grid;gap:56px}
+.toprow{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.status{display:inline-flex;gap:7px;align-items:center;font-size:14px;font-weight:500;background:rgba(0,0,0,.35);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding:7px 12px;border-radius:99px}
+.status i{width:8px;height:8px;border-radius:50%;background:#73e08a;box-shadow:0 0 0 3px rgba(115,224,138,.25)}
+.status.closed i{background:#ff7a7a;box-shadow:0 0 0 3px rgba(255,122,122,.25)}
+.lang{display:flex;background:rgba(0,0,0,.35);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-radius:99px;padding:3px}
+.lang button{border:0;background:none;color:#fff;min-width:44px;height:36px;border-radius:99px;font-weight:600;font-size:14px}
+.lang button[aria-pressed=true]{background:#fff;color:var(--nar)}
+.brand{display:flex;gap:14px;align-items:center}
+.logo{flex:none;width:58px;height:58px;border-radius:16px;background:#fff;display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.logo svg{width:40px;height:40px}
+.brand h1{font-size:38px}
+.brand p{margin:4px 0 0;font-size:15px;opacity:.92}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.chips button,.chips a{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 13px;border-radius:99px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);color:#fff;text-decoration:none;font-size:14px;font-weight:500}
+.chips svg{width:16px;height:16px}
+
+/* ---------- Demo şeridi ---------- */
+.demo{font-size:13px;color:var(--mute);text-align:center;padding:10px 16px 0}
+
+/* ---------- Kampanyalar ---------- */
+.promo{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:12px 16px 4px;scrollbar-width:none;max-width:720px;margin:0 auto}
+.promo::-webkit-scrollbar{display:none}
+.promo article{flex:0 0 84%;max-width:360px;scroll-snap-align:center;border-radius:var(--r);padding:16px;display:grid;gap:4px;position:relative;overflow:hidden;background:var(--gold);color:#2b1a00}
+.promo article:nth-child(2){background:var(--nar);color:#fff}
+.promo article:nth-child(3){background:light-dark(#1f1a1b,#f2ecec);color:light-dark(#fff,#1f1a1b)}
+.promo small{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;opacity:.75}
+.promo b{font-family:Fraunces,Georgia,serif;font-size:21px;font-weight:600;line-height:1.15}
+.promo span{font-size:14px;opacity:.9}
+
+/* ---------- Arama + kategoriler ---------- */
+.bar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);margin-top:10px}
+.search{padding-top:10px;position:relative}
+.search svg{position:absolute;left:30px;top:24px;width:18px;height:18px;color:var(--mute);pointer-events:none}
+.search input{width:100%;height:46px;border:1px solid var(--line);border-radius:14px;padding:0 14px 0 42px;font-size:16px;background:var(--card);outline:0}
+.search input:focus{border-color:var(--nar)}
+.cats{display:flex;gap:8px;overflow-x:auto;padding:10px 16px 12px;scrollbar-width:none;max-width:720px;margin:0 auto}
+.cats::-webkit-scrollbar{display:none}
+.cats a{flex:none;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);padding:0 15px;height:38px;display:inline-flex;align-items:center;gap:6px;border-radius:99px;font-size:15px;white-space:nowrap;transition:background .2s,color .2s}
+.cats a.on{background:var(--nar);border-color:var(--nar);color:#fff}
+
+/* ---------- Öne çıkanlar ---------- */
+.feat{padding-top:22px}
+.feat h2,.sec h2{font-size:27px}
+.fscroll{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:12px -16px 0;padding:0 16px 6px;scrollbar-width:none}
+.fscroll::-webkit-scrollbar{display:none}
+.fcard{flex:0 0 62%;max-width:250px;scroll-snap-align:start;border:0;padding:0;text-align:left;background:var(--card);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow)}
+.fcard img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.fcard div{padding:10px 12px 12px;display:grid;gap:2px}
+.fcard b{font-weight:600;font-size:16px}
+.fcard span{color:var(--price);font-weight:600}
+
+/* ---------- Menü ---------- */
+main{padding-bottom:120px}
+.sec{padding-top:26px;scroll-margin-top:118px}
+.sec>p{margin:2px 0 6px;color:var(--mute);font-size:14px}
+.list{display:grid;gap:10px;margin-top:10px}
+.item{display:flex;gap:12px;align-items:stretch;background:var(--card);border-radius:var(--r);padding:12px;box-shadow:var(--shadow);border:0;text-align:left;width:100%}
+.tx{flex:1;display:flex;flex-direction:column;gap:3px}
+.tx b{font-weight:600;font-size:16.5px;line-height:1.3}
+.tx p{margin:0;color:var(--mute);font-size:14px;line-height:1.4}
+.tx .pr{margin-top:auto;padding-top:6px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.price{font-weight:600;font-size:17px;color:var(--price);white-space:nowrap}
+.tag{font-size:12px;font-weight:500;padding:2px 8px;border-radius:99px;background:var(--nar-soft);color:var(--ink)}
+.tag.pop{background:var(--gold);color:#2b1a00}
+.tag.new{background:#1f8a5b;color:#fff}
+.ph{flex:none;position:relative;width:104px;height:104px;border-radius:12px;overflow:hidden;background:var(--nar-soft)}
+.ph img{width:100%;height:100%;object-fit:cover}
+.add{position:absolute;right:6px;bottom:6px;width:34px;height:34px;border-radius:50%;border:0;background:#fff;color:var(--nar);font-size:22px;line-height:1;font-weight:500;display:grid;place-items:center;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.noph{flex:none;align-self:center}
+.noph .add{position:static;background:var(--nar-soft);box-shadow:none;width:40px;height:40px}
+.qty{position:absolute;left:6px;top:6px;min-width:24px;height:24px;padding:0 6px;border-radius:99px;background:var(--nar);color:#fff;font-size:13px;font-weight:600;display:grid;place-items:center}
+.noph .qty{position:static;margin:0 auto 4px;width:max-content}
+.empty{padding:40px 0;color:var(--mute);text-align:center}
+
+/* ---------- Galeri ---------- */
+.gal{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:12px -16px 0;padding:0 16px 4px;scrollbar-width:none}
+.gal::-webkit-scrollbar{display:none}
+.gal button{flex:0 0 82%;max-width:420px;padding:0;border:0;scroll-snap-align:start;border-radius:var(--r);overflow:hidden;aspect-ratio:16/10;position:relative;background:var(--nar-soft)}
+.gal img{width:100%;height:100%;object-fit:cover}
+.gal span{position:absolute;left:10px;bottom:10px;background:rgba(0,0,0,.55);color:#fff;font-size:13px;padding:3px 10px;border-radius:99px}
+
+/* ---------- Alt bilgi ---------- */
+footer{background:var(--nar-d);color:#fff;padding-bottom:110px}
+footer .wrap{padding-top:28px;display:grid;gap:14px}
+footer h2{font-size:26px}
+footer p{margin:0;font-size:15px;opacity:.92}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btns a,.btns button{display:flex;align-items:center;justify-content:center;gap:8px;height:50px;border-radius:14px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);color:#fff;text-decoration:none;font-weight:500;font-size:15px}
+.btns .wa{grid-column:1/-1;background:#fff;color:var(--nar);border:0;font-weight:600}
+.btns svg{width:18px;height:18px}
+.credit{font-size:13px;opacity:.75;border-top:1px solid rgba(255,255,255,.2);padding-top:14px;margin-top:6px}
+
+/* ---------- Liste çubuğu ---------- */
+.cartbar{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 16px calc(12px + env(safe-area-inset-bottom));pointer-events:none;transform:translateY(120%);transition:transform .25s ease}
+.cartbar.show{transform:none}
+.cartbar button{pointer-events:auto;max-width:688px;margin:0 auto;width:100%;height:56px;border:0;border-radius:16px;background:var(--nar);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 18px;font-weight:600;font-size:16px;box-shadow:0 10px 30px rgba(125,20,39,.35)}
+.cartbar em{font-style:normal;background:rgba(255,255,255,.2);border-radius:99px;padding:2px 10px;margin-right:8px}
+
+/* ---------- Pencereler (alt sayfa) ---------- */
+dialog{border:0;padding:0;margin:auto auto 0;width:100%;max-width:560px;max-height:92vh;border-radius:22px 22px 0 0;background:var(--card);color:var(--ink);overflow:auto}
+@media (min-width:600px){dialog{margin:auto;border-radius:22px}}
+dialog[open]{animation:up .25s ease}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+dialog::backdrop{background:rgba(10,4,6,.6)}
+.x{position:absolute;top:12px;right:12px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:22px;line-height:1;z-index:2}
+.dimg{width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--nar-soft)}
+.db{padding:18px 18px calc(18px + env(safe-area-inset-bottom));display:grid;gap:8px}
+.db h3{font-size:25px}
+.db p{margin:0;color:var(--mute)}
+.db .tags{display:flex;gap:6px;flex-wrap:wrap}
+.drow{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:8px}
+.step{display:flex;align-items:center;border:1px solid var(--line);border-radius:14px;height:50px}
+.step button{width:48px;height:48px;border:0;background:none;font-size:22px}
+.step span{min-width:26px;text-align:center;font-weight:600}
+.big{flex:1;height:50px;border:0;border-radius:14px;background:var(--nar);color:#fff;font-weight:600;font-size:16px}
+.gimg{width:100%;aspect-ratio:16/10;object-fit:cover}
+
+/* Liste penceresi */
+.cart .db{gap:0}
+.cart h3{margin-bottom:4px}
+.cart .hint{font-size:14px;margin-bottom:8px}
+.crow{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.crow .n{flex:1;display:grid}
+.crow .n small{color:var(--mute)}
+.crow .step{height:40px;border-radius:12px}
+.crow .step button{width:38px;height:38px;font-size:20px}
+.tot{display:flex;justify-content:space-between;font-weight:600;font-size:19px;padding:14px 0 4px}
+.cact{display:grid;grid-template-columns:auto 1fr;gap:10px;margin-top:12px}
+.ghost{height:50px;padding:0 16px;border-radius:14px;border:1px solid var(--line);background:none;font-weight:500}
+.cart.waiter .db{font-size:21px}
+.cart.waiter .crow{padding:16px 0}
+.cart.waiter .crow .step{display:none}
+.cart.waiter .crow .n b{font-size:23px}
+.cart.waiter .hint{display:none}
+.wqty{display:none;font-weight:600;font-size:24px;color:var(--nar)}
+.cart.waiter .wqty{display:block}
+
+.toast{position:fixed;left:50%;bottom:90px;transform:translate(-50%,20px);opacity:0;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:99px;font-size:14px;z-index:60;transition:.25s;pointer-events:none;white-space:nowrap}
+.toast.show{opacity:1;transform:translate(-50%,0)}
 </style>
 </head>
 <body>
 
-<style>
-header{background:var(--nar);color:#fff;position:relative;overflow:hidden}
-header .wrap{padding-top:22px;padding-bottom:26px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:end}
-header h1{font-size:44px}
-header p{margin:6px 0 0;opacity:.9;font-size:15px}
-.top{display:flex;justify-content:space-between;align-items:center;grid-column:1/-1}
-.open{display:inline-flex;gap:6px;align-items:center;font-size:14px;background:rgba(255,255,255,.14);padding:6px 12px;border-radius:99px}
-.open i{width:8px;height:8px;border-radius:50%;background:#7ee08a}
-.lang{display:flex;background:rgba(0,0,0,.2);border-radius:99px;padding:3px}
-.lang button{border:0;background:none;color:#fff;min-width:44px;height:36px;border-radius:99px;cursor:pointer;font-weight:500}
-.lang button[aria-pressed=true]{background:#fff;color:var(--nar)}
-header svg{width:120px;height:auto}
-</style>
-<header>
+<header class="hero">
+  <img src="img/hero.webp" alt="" fetchpriority="high">
   <div class="wrap">
-    <div class="top">
-      <span class="open"><i></i><span id="openTxt">Açık · 08:00–24:00</span></span>
-      <div class="lang" role="group" aria-label="Dil">
-        <button id="tr" aria-pressed="true">TR</button><button id="en" aria-pressed="false">EN</button>
+    <div class="toprow">
+      <span class="status" id="status"><i></i><span id="statusTx"></span></span>
+      <div class="lang" role="group" aria-label="Dil / Language">
+        <button id="trB" aria-pressed="true">TR</button><button id="enB" aria-pressed="false">EN</button>
       </div>
     </div>
     <div>
-      <h1>Nar Kahve</h1>
-      <p id="tag">Kahve, kahvaltı ve ev yapımı tatlılar</p>
+      <div class="brand">
+        <div class="logo" aria-hidden="true">
+          <svg viewBox="0 0 120 120"><circle cx="60" cy="68" r="44" fill="#c8243f"/><path d="M58 24c-2-8 4-12 10-12-1 6-4 10-10 12z" fill="#e7a83e"/><path d="M47 26h26l-4 11H51z" fill="#7d1427"/><g fill="#fff" opacity=".9"><circle cx="46" cy="72" r="6"/><circle cx="61" cy="63" r="6"/><circle cx="76" cy="73" r="6"/><circle cx="54" cy="87" r="6"/><circle cx="69" cy="89" r="6"/></g></svg>
+        </div>
+        <div>
+          <h1 id="name">Nar Kahve</h1>
+          <p id="tag"></p>
+        </div>
+      </div>
+      <div class="chips">
+        <button id="wifiB"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M2 9a15 15 0 0 1 20 0"/><circle cx="12" cy="19.5" r="1" fill="currentColor"/></svg><span id="wifiTx"></span></button>
+        <a href="#iletisim" id="infoA"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span id="infoTx"></span></a>
+      </div>
     </div>
-    <svg viewBox="0 0 120 120" aria-hidden="true">
-      <circle cx="60" cy="66" r="44" fill="#c8243f"/>
-      <path d="M58 22c-2-8 4-12 10-12-1 6-4 10-10 12z" fill="#f2c45a"/>
-      <path d="M48 24h24l-4 10H52z" fill="#7d1427"/>
-      <circle cx="46" cy="70" r="5" fill="#fff" opacity=".85"/><circle cx="60" cy="62" r="5" fill="#fff" opacity=".85"/><circle cx="74" cy="72" r="5" fill="#fff" opacity=".85"/><circle cx="54" cy="84" r="5" fill="#fff" opacity=".85"/><circle cx="68" cy="88" r="5" fill="#fff" opacity=".85"/>
-    </svg>
   </div>
 </header>
 
-<style>
-.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
-.search{padding-top:12px}
-.search input{width:100%;height:46px;border:1px solid var(--line);border-radius:12px;padding:0 14px;font-size:16px;background:var(--card)}
-.cats{display:flex;gap:8px;overflow-x:auto;padding:10px 16px 12px;scrollbar-width:none;max-width:720px;margin:0 auto}
-.cats::-webkit-scrollbar{display:none}
-.cats a{flex:none;text-decoration:none;color:var(--ink);border:1px solid var(--line);padding:0 16px;height:40px;display:inline-flex;align-items:center;border-radius:99px;font-size:15px;white-space:nowrap}
-.cats a.on{background:var(--nar);border-color:var(--nar);color:#fff}
-</style>
+<p class="demo" id="demo"></p>
+<div class="promo" id="promo" aria-label="Kampanyalar"></div>
+
 <div class="bar">
-  <div class="wrap search"><input id="q" type="search" placeholder="Menüde ara: latte, menemen…" aria-label="Menüde ara"></div>
+  <div class="wrap search">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input id="q" type="search" autocomplete="off" aria-label="Menüde ara">
+  </div>
   <nav class="cats" id="cats" aria-label="Kategoriler"></nav>
 </div>
 
-<style>
-main{padding-bottom:24px}
-.note{font-size:13px;color:var(--mute);margin:14px 0 0}
-section{padding-top:22px;scroll-margin-top:120px}
-section h2{font-size:30px;margin-bottom:4px}
-.item{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--line)}
-.tx{flex:1;display:grid;gap:4px}
-.item b{font-weight:600;font-size:17px}
-.item p{margin:0;color:var(--mute);font-size:14px}
-.price{flex:none;font-weight:600;font-size:17px;color:var(--nar);white-space:nowrap}
-.th{flex:none;width:76px;height:76px;padding:0;border:0;border-radius:12px;overflow:hidden;cursor:zoom-in;background:var(--nar2)}
-.th img,.gal img{width:100%;height:100%;object-fit:cover;display:block}
-:root:not([data-theme=light]) .price{color:light-dark(var(--nar),#ff8a9c)}
-.tags{display:flex;gap:6px;flex-wrap:wrap}
-.promo{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:14px;scrollbar-width:none}
-.promo::-webkit-scrollbar{display:none}
-.promo div{flex:0 0 82%;max-width:380px;scroll-snap-align:start;background:var(--gold);color:#2a1a00;border-radius:14px;padding:14px 16px;display:grid;gap:2px}
-.promo div:nth-child(2){background:var(--nar);color:#fff}
-.promo b{font-size:17px}.promo span{font-size:14px;opacity:.9}
-.galh{display:flex;justify-content:space-between;align-items:end;gap:8px}
-.galh div{display:flex;gap:6px}
-.galh button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:18px}
-.gal{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:12px;padding-bottom:4px;scrollbar-width:none}
-.gal::-webkit-scrollbar{display:none}
-.gal figure{flex:0 0 86%;max-width:420px;margin:0;scroll-snap-align:start;border-radius:14px;overflow:hidden;aspect-ratio:400/260;position:relative;cursor:zoom-in}
-.gal figcaption{position:absolute;left:10px;bottom:10px;background:rgba(0,0,0,.55);color:#fff;font-size:13px;padding:3px 9px;border-radius:99px}
-dialog{border:0;border-radius:18px;padding:0;width:min(92vw,460px);background:var(--card);color:var(--ink)}
-dialog::backdrop{background:rgba(0,0,0,.6)}
-dialog img{width:100%;display:block;aspect-ratio:auto}
-dialog .db{padding:14px 16px 16px;display:grid;gap:4px}
-dialog .db b{font-size:19px}
-dialog .db p{margin:0;color:var(--mute)}
-dialog .x{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:22px;cursor:pointer}
-.tags span{font-size:13px;padding:2px 8px;border-radius:6px;background:var(--nar2)}
-.tags .pop{background:var(--gold);color:#2a1a00}
-.empty{padding:30px 0;color:var(--mute);text-align:center}
-</style>
 <main class="wrap">
-  <p class="note" id="note">Örnek menü: işletme, ürünler ve fiyatlar temsilidir.</p>
-  <div class="promo" id="promo" aria-label="Kampanyalar"></div>
-  <section id="mekan" aria-label="Mekânımız">
-    <div class="galh"><h2 id="galT">Mekânımız</h2><div><button id="gp" aria-label="Önceki">‹</button><button id="gn" aria-label="Sonraki">›</button></div></div>
-    <div class="gal" id="gal"></div>
+  <section class="feat" id="featS">
+    <h2 id="featT"></h2>
+    <div class="fscroll" id="feat"></div>
   </section>
   <div id="menu"></div>
+  <section class="sec" id="mekan">
+    <h2 id="galT"></h2>
+    <div class="gal" id="gal"></div>
+  </section>
 </main>
-<dialog id="dlg"><button class="x" id="dx" aria-label="Kapat">×</button><img id="di" alt=""><div class="db"><b id="dn"></b><p id="dd"></p><span class="price" id="dp"></span></div></dialog>
 
-<style>
-footer{background:var(--nar);color:#fff;margin-top:10px}
-footer .wrap{padding-top:24px;padding-bottom:28px;display:grid;gap:14px}
-footer h2{font-size:26px}
-footer p{margin:0;font-size:15px;opacity:.92}
-.wa{display:flex;align-items:center;justify-content:center;gap:8px;height:50px;border-radius:12px;background:#fff;color:var(--nar);text-decoration:none;font-weight:600}
-.credit{font-size:13px;opacity:.8;border-top:1px solid rgba(255,255,255,.25);padding-top:12px}
-</style>
-<footer>
+<footer id="iletisim">
   <div class="wrap">
-    <h2 id="fTitle">Paket sipariş</h2>
-    <p id="fTxt">Masadan kalkmadan ya da evden sipariş vermek için WhatsApp'tan yazın.</p>
-    <a class="wa" id="wa" href="https://wa.me/900000000000">WhatsApp ile sipariş ver</a>
-    <p id="addr">Örnek Mah. Kafe Sk. No:1, Diyarbakır · Her gün 08:00–24:00</p>
-    <p class="credit" id="credit">QR menü tasarımı: Hamza SEVER</p>
+    <h2 id="fT"></h2>
+    <p id="fX"></p>
+    <div class="btns">
+      <a class="wa" id="waA" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg><span id="waTx"></span></a>
+      <a id="mapA" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span id="mapTx"></span></a>
+      <a id="igA" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>Instagram</a>
+    </div>
+    <p id="addr"></p>
+    <p id="hours"></p>
+    <p class="credit" id="credit"></p>
   </div>
 </footer>
 
+<div class="cartbar" id="cartbar"><button id="cartB"><span><em id="cartN">0</em><span id="cartL"></span></span><span id="cartT"></span></button></div>
+
+<dialog id="itemD" aria-labelledby="dN">
+  <button class="x" data-close aria-label="Kapat">×</button>
+  <img class="dimg" id="dI" alt="">
+  <div class="db">
+    <h3 id="dN"></h3>
+    <div class="tags" id="dTags"></div>
+    <p id="dD"></p>
+    <span class="price" id="dP"></span>
+    <div class="drow">
+      <div class="step"><button id="dMinus" aria-label="Azalt">−</button><span id="dQ">1</span><button id="dPlus" aria-label="Arttır">+</button></div>
+      <button class="big" id="dAdd"></button>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="galD" aria-label="Fotoğraf">
+  <button class="x" data-close aria-label="Kapat">×</button>
+  <img class="gimg" id="gI" alt="">
+  <div class="db"><h3 id="gN"></h3></div>
+</dialog>
+
+<dialog id="cartD" class="cart" aria-labelledby="cH">
+  <button class="x" data-close aria-label="Kapat" style="background:var(--nar-soft);color:var(--ink)">×</button>
+  <div class="db">
+    <h3 id="cH"></h3>
+    <p class="hint" id="cHint"></p>
+    <div id="cRows"></div>
+    <div class="tot"><span id="cTotL"></span><span id="cTot"></span></div>
+    <div class="cact">
+      <button class="ghost" id="cClear"></button>
+      <button class="big" id="cWaiter"></button>
+    </div>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status"></div>
+
 <script>
-{
-const M=[
- {id:"sicak",tr:"Sıcak içecekler",en:"Hot drinks",items:[
-  ["Çay","Tea","İnce belli bardakta demlik çay","Brewed tea in a tulip glass",30,["pop"],"img/cay.svg"],
-  ["Menengiç kahvesi","Menengiç coffee","Yöresel, sütle pişirilmiş","Local terebinth coffee cooked with milk",140,["pop"],"img/menengic.svg"],
-  ["Türk kahvesi","Turkish coffee","Lokum ile","Served with Turkish delight",120,[],"img/turkkahvesi.svg"],
+/* =========================================================
+   İŞLETME BİLGİLERİ — yeni bir kafe için sadece burayı değiştir
+   ========================================================= */
+const ISLETME = {
+  ad: "Nar Kahve",
+  slogan: { tr: "Kahve, kahvaltı ve ev yapımı tatlılar", en: "Coffee, breakfast & homemade desserts" },
+  acilis: "08:00", kapanis: "24:00",           // her gün
+  whatsapp: "900000000000",                     // başında 90, boşluksuz
+  instagram: "https://instagram.com/",
+  harita: "https://maps.google.com/?q=Diyarbak%C4%B1r",
+  adres: "Örnek Mah. Kafe Sk. No:1, Diyarbakır",
+  wifi: { ad: "NarKahve_Misafir", sifre: "narkahve2026" },
+  ornek: true                                   // gerçek işletmede false yap
+};
+
+/* Kategoriler ve ürünler: [TR ad, EN ad, TR açıklama, EN açıklama, fiyat, etiketler, fotoğraf] */
+const MENU = [
+ {id:"sicak", tr:"Sıcak içecekler", en:"Hot drinks", items:[
+  ["Çay","Tea","Demlikte taze demlenmiş, ince belli bardakta","Freshly brewed, served in a tulip glass",30,["pop"],"img/cay.webp"],
+  ["Menengiç kahvesi","Menengiç coffee","Diyarbakır usulü, sütle pişirilmiş","Local terebinth coffee cooked with milk",140,["pop"]],
+  ["Türk kahvesi","Turkish coffee","Közde pişirilir, lokum ile","Slow-brewed, served with Turkish delight",120,[],"img/turkkahvesi.webp"],
+  ["Latte","Latte","Çift shot espresso ve kadifemsi süt","Double espresso with velvety milk",160,[],"img/latte.webp"],
   ["Filtre kahve","Filter coffee","Günün çekirdeği","Bean of the day",130,[]],
-  ["Latte","Latte","Espresso ve sıcak süt","Espresso with steamed milk",160,[],"img/latte.svg"],
-  ["Salep","Salep","Tarçınla","With cinnamon",150,["new"]]]},
- {id:"soguk",tr:"Soğuk içecekler",en:"Cold drinks",items:[
-  ["Ice latte","Iced latte","Buzlu espresso ve süt","Espresso and milk over ice",170,[]],
-  ["Ev yapımı limonata","Homemade lemonade","Taze nane ile","With fresh mint",120,["veg"],"img/limonata.svg"],
-  ["Dut şerbeti","Mulberry sherbet","Diyarbakır usulü","Diyarbakır style",110,["pop","veg"],"img/dut.svg"],
+  ["Salep","Salep","Tarçın ve fındık ile","With cinnamon and hazelnut",150,["new"]]]},
+ {id:"soguk", tr:"Soğuk içecekler", en:"Cold drinks", items:[
+  ["Ice latte","Iced latte","Buz, espresso ve soğuk süt","Espresso and cold milk over ice",170,[],"img/icelatte.webp"],
+  ["Ev yapımı limonata","Homemade lemonade","Taze limon ve nane","Fresh lemon and mint",120,["veg"],"img/limonata.webp"],
+  ["Dut şerbeti","Mulberry sherbet","Diyarbakır usulü, buz gibi","Diyarbakır style, ice-cold",110,["pop","veg"]],
   ["Ayran","Ayran","Yayık ayranı","Churned yoghurt drink",50,["veg"]]]},
- {id:"kahvalti",tr:"Kahvaltı",en:"Breakfast",items:[
-  ["Serpme kahvaltı (2 kişilik)","Breakfast spread (for 2)","Peynirler, zeytin, bal-kaymak, yumurta, sınırsız çay","Cheeses, olives, honey & cream, eggs, unlimited tea",700,["pop"],"img/kahvalti.svg"],
-  ["Menemen","Menemen","Domates, biber, yumurta","Tomato, pepper and egg",170,["veg"]],
-  ["Kavurmalı yumurta","Eggs with kavurma","Sahanda","Pan-fried",230,[]]]},
- {id:"atistirmalik",tr:"Tost ve atıştırmalık",en:"Toasts & snacks",items:[
+ {id:"kahvalti", tr:"Kahvaltı", en:"Breakfast", items:[
+  ["Serpme kahvaltı (2 kişilik)","Breakfast spread (for 2)","Peynir çeşitleri, zeytin, bal-kaymak, sucuklu yumurta, sınırsız çay","Cheeses, olives, honey & cream, eggs with sucuk, unlimited tea",700,["pop"],"img/kahvalti.webp"],
+  ["Menemen","Menemen","Domates, biber, yumurta; sıcak sahanda","Tomato, pepper and egg in a hot pan",170,["veg"],"img/menemen.webp"],
+  ["Kavurmalı yumurta","Eggs with kavurma","Sahanda, köy yumurtası","Pan-fried free-range eggs",230,[]]]},
+ {id:"atistirmalik", tr:"Tost ve atıştırmalık", en:"Toasts & snacks", items:[
   ["Kaşarlı tost","Cheese toast","Patates kızartmasıyla","With fries",150,["veg"]],
   ["Karışık tost","Mixed toast","Sucuk ve kaşar","Sucuk and cheese",180,[]],
   ["Patates kızartması","French fries","Porsiyon","Portion",110,["veg"]]]},
- {id:"tatli",tr:"Tatlılar",en:"Desserts",items:[
-  ["Künefe","Künefe","Antep fıstıklı, sıcak","Hot, with pistachio",220,["pop"],"img/kunefe.svg"],
-  ["Burma kadayıf","Burma kadayıf","Cevizli","With walnuts",200,[]],
-  ["San Sebastian","San Sebastian","Çikolata sosuyla","With chocolate sauce",210,["new"]]]}
+ {id:"tatli", tr:"Tatlılar", en:"Desserts", items:[
+  ["San Sebastian","Basque cheesecake","Dışı karamelize, içi kremamsı","Caramelised top, creamy centre",210,["pop","new"],"img/sansebastian.webp"],
+  ["Künefe","Künefe","Antep fıstıklı, sıcak servis","Served hot, with pistachio",220,["pop"]],
+  ["Burma kadayıf","Burma kadayıf","Cevizli","With walnuts",200,[]]]}
 ];
-const G=[["img/mekan-cephe.svg","Giriş","Entrance"],["img/mekan-ic.svg","İç salon","Indoor hall"],["img/mekan-avlu.svg","Avlu","Courtyard"]];
-const P=[["Sabah kampanyası","Morning deal","Hafta içi 08:00–11:00 kahve + tatlı 250 ₺","Weekdays 08:00–11:00 coffee + dessert 250 ₺"],["Öğrencilere %10 indirim","10% off for students","Öğrenci kartını kasada göstermen yeterli","Just show your student card at the till"],["Bugünün tatlısı: Künefe","Today's dessert: Künefe","Çay ikramıyla","Served with free tea"]];
-const T={tr:{pop:"Popüler",veg:"Vejetaryen",new:"Yeni",ph:"Menüde ara: latte, menemen…",none:"Aradığınız ürün bulunamadı.",open:"Açık · 08:00–24:00",tag:"Kahve, kahvaltı ve ev yapımı tatlılar",note:"Örnek menü: işletme, ürünler ve fiyatlar temsilidir.",fT:"Paket sipariş",fX:"Masadan kalkmadan ya da evden sipariş vermek için WhatsApp'tan yazın.",wa:"WhatsApp ile sipariş ver",addr:"Örnek Mah. Kafe Sk. No:1, Diyarbakır · Her gün 08:00–24:00",cr:"QR menü tasarımı: Hamza SEVER",gal:"Mekânımız"},
- en:{pop:"Popular",veg:"Vegetarian",new:"New",ph:"Search: latte, menemen…",none:"No matching items.",open:"Open · 08:00–24:00",tag:"Coffee, breakfast and homemade desserts",note:"Sample menu: business, items and prices are illustrative.",fT:"Takeaway",fX:"Message us on WhatsApp to order from your table or from home.",wa:"Order on WhatsApp",addr:"Örnek Mah. Kafe Sk. No:1, Diyarbakır · Daily 08:00–24:00",cr:"QR menu design: Hamza SEVER",gal:"Our place"}};
-let L="tr";
-try{L=localStorage.getItem("menuLang")||"tr"}catch(e){}
-const $=id=>document.getElementById(id);
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const tl=s=>s.toLocaleLowerCase("tr");
-const idx={};
-function render(){
- const t=T[L],q=tl($("q").value.trim());
- const isTr=L==="tr";
- let html="",any=false;
- M.forEach(c=>{
-  const rows=c.items.filter(i=>!q||tl(i[0]+" "+i[1]+" "+i[2]+" "+i[3]).includes(q));
-  if(!rows.length)return;any=true;
-  html+=`<section id="${c.id}"><h2>${esc(isTr?c.tr:c.en)}</h2>`+rows.map(i=>{const k=c.id+c.items.indexOf(i);idx[k]=i;const nm=esc(isTr?i[0]:i[1]);return `<div class="item">${i[6]?`<button class="th" data-k="${k}" aria-label="${nm} fotoğrafı"><img src="${esc(i[6])}" alt="${nm}" loading="lazy"></button>`:""}<div class="tx"><b>${nm}</b><p>${esc(isTr?i[2]:i[3])}</p>${i[5].length?`<div class="tags">${i[5].map(g=>`<span class="${g==="pop"?"pop":""}">${t[g]}</span>`).join("")}</div>`:""}</div><span class="price">${i[4]} ₺</span></div>`}).join("")+`</section>`;
- });
- $("menu").innerHTML=any?html:`<p class="empty">${t.none}</p>`;
- $("mekan").hidden=!!q;$("promo").hidden=!!q;
- $("promo").innerHTML=P.map(x=>`<div><b>${esc(isTr?x[0]:x[1])}</b><span>${esc(isTr?x[2]:x[3])}</span></div>`).join("");$("galT").textContent=t.gal;
- $("gal").innerHTML=G.map((g,n)=>`<figure data-g="${n}"><img src="${esc(g[0])}" alt="${esc(isTr?g[1]:g[2])}" loading="lazy"><figcaption>${esc(isTr?g[1]:g[2])}</figcaption></figure>`).join("");
- $("cats").innerHTML=M.map((c,n)=>`<a href="#${c.id}" class="${n===0?"on":""}">${esc(isTr?c.tr:c.en)}</a>`).join("");
- $("q").placeholder=t.ph;$("openTxt").textContent=t.open;$("tag").textContent=t.tag;$("note").textContent=t.note;
- $("fTitle").textContent=t.fT;$("fTxt").textContent=t.fX;$("wa").textContent=t.wa;$("addr").textContent=t.addr;$("credit").textContent=t.cr;
- $("tr").setAttribute("aria-pressed",isTr);$("en").setAttribute("aria-pressed",!isTr);
- document.documentElement.lang=L;
- watch();
+
+const KAMPANYA = [
+ {tr:["Sabah kampanyası","Hafta içi 08:00–11:00 · kahve + tatlı 250\u00a0₺"],en:["Morning deal","Weekdays 08:00–11:00 · coffee + dessert 250\u00a0₺"],kicker:{tr:"Kampanya",en:"Deal"}},
+ {tr:["Öğrencilere %10","Öğrenci kartını kasada göstermen yeterli"],en:["10% off for students","Just show your student card at the till"],kicker:{tr:"İndirim",en:"Discount"}},
+ {tr:["Günün tatlısı: San Sebastian","Yanında çay ikramımız"],en:["Today's dessert: Basque cheesecake","Free tea on the side"],kicker:{tr:"Bugün",en:"Today"}}
+];
+
+const GALERI = [["img/mekan-ic.webp","İç salon","Indoor hall"],["img/mekan-salon.webp","Pencere kenarı","By the window"],["img/mekan-cephe.webp","Akşam girişi","Evening entrance"]];
+
+/* ========================================================= */
+const T = {
+ tr:{open:"Açık",closed:"Kapalı",opens:"açılış",closes:"kapanış",ph:"Menüde ara: latte, menemen…",none:"Aradığınız ürün bulunamadı.",feat:"En çok tercih edilenler",gal:"Mekânımız",pop:"Popüler",veg:"Vejetaryen",new:"Yeni",
+     wifi:"Wi‑Fi",info:"Konum",demo:"Bu bir örnek menüdür; işletme, ürünler ve fiyatlar temsilidir.",fT:"Bize ulaşın",fX:"Paket sipariş ve rezervasyon için WhatsApp'tan yazabilirsiniz.",wa:"WhatsApp ile yaz",map:"Yol tarifi",hours:"Her gün",credit:"QR menü: Hamza SEVER",
+     add:"Listeme ekle",update:"Listeyi güncelle",list:"Listem",item:"ürün",cH:"Listem",hint:"Bu liste sipariş değildir. Seçtiklerinizi garsona göstermeniz yeterli.",tot:"Toplam",clear:"Temizle",waiter:"Garsona göster",back:"Düzenle",added:"Listeye eklendi",copied:"Wi‑Fi şifresi kopyalandı: ",cats:"Kategoriler",search:"Menüde ara"},
+ en:{open:"Open",closed:"Closed",opens:"opens",closes:"closes",ph:"Search: latte, menemen…",none:"No matching items.",feat:"Most loved",gal:"Our place",pop:"Popular",veg:"Vegetarian",new:"New",
+     wifi:"Wi‑Fi",info:"Location",demo:"This is a sample menu; the business, items and prices are illustrative.",fT:"Get in touch",fX:"Message us on WhatsApp for takeaway and reservations.",wa:"Message on WhatsApp",map:"Directions",hours:"Daily",credit:"QR menu: Hamza SEVER",
+     add:"Add to my list",update:"Update list",list:"My list",item:"items",cH:"My list",hint:"This list is not an order. Just show it to your waiter.",tot:"Total",clear:"Clear",waiter:"Show to waiter",back:"Edit",added:"Added to your list",copied:"Wi‑Fi password copied: ",cats:"Categories",search:"Search the menu"}
+};
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const low = s => s.toLocaleLowerCase("tr").replace(/[çğıöşüâî]/g, c => ({"ç":"c","ğ":"g","ı":"i","ö":"o","ş":"s","ü":"u","â":"a","î":"i"}[c]));
+const tl = n => n.toLocaleString("tr-TR") + "\u00a0₺";
+const store = {get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+/* Ürünlere sabit anahtar ver */
+const ALL = {};
+MENU.forEach(c => c.items.forEach((i,n) => { i.key = c.id + "-" + n; ALL[i.key] = i; }));
+
+let L = store.get("menuLang","tr"); if(!T[L]) L="tr";
+let cart = store.get("menuCart",{});
+Object.keys(cart).forEach(k => { if(!ALL[k] || !(cart[k] > 0)) delete cart[k]; });
+
+const nm = i => L==="tr" ? i[0] : i[1];
+const ds = i => L==="tr" ? i[2] : i[3];
+const tagsHtml = i => i[5].map(g => `<span class="tag ${g}">${T[L][g]}</span>`).join("");
+
+function toast(msg){const t=$("toast");t.textContent=msg;t.classList.add("show");clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove("show"),1800)}
+
+/* Açık / kapalı — saate göre */
+function status(){
+  const t=T[L], now=new Date(), m=now.getHours()*60+now.getMinutes();
+  const toM = s => {const [h,mm]=s.split(":").map(Number);return h*60+mm};
+  const a=toM(ISLETME.acilis), b=toM(ISLETME.kapanis)||1440;
+  const open = b>a ? (m>=a && m<b) : (m>=a || m<b);
+  $("status").classList.toggle("closed",!open);
+  $("statusTx").textContent = open ? `${t.open} · ${t.closes} ${ISLETME.kapanis}` : `${t.closed} · ${t.opens} ${ISLETME.acilis}`;
 }
-function setLang(l){L=l;try{localStorage.setItem("menuLang",l)}catch(e){}render()}
-$("tr").addEventListener("click",()=>setLang("tr"));
-$("en").addEventListener("click",()=>setLang("en"));
-$("q").addEventListener("input",render);
-$("cats").addEventListener("click",e=>{
- const a=e.target.closest("a");if(!a)return;e.preventDefault();
- const s=document.getElementById(a.getAttribute("href").slice(1));
- if(s)s.scrollIntoView({behavior:"smooth",block:"start"});
-});
+
+function itemHtml(i){
+  const q = cart[i.key]||0, n = esc(nm(i));
+  const qb = q ? `<span class="qty">${q}</span>` : "";
+  const right = i[6]
+    ? `<div class="ph"><img src="${esc(i[6])}" alt="" loading="lazy">${qb}<span class="add" aria-hidden="true">+</span></div>`
+    : `<div class="noph">${qb}<span class="add" aria-hidden="true">+</span></div>`;
+  return `<button class="item" data-k="${i.key}" aria-label="${n}, ${tl(i[4])}"><div class="tx"><b>${n}</b><p>${esc(ds(i))}</p><div class="pr"><span class="price">${tl(i[4])}</span>${tagsHtml(i)}</div></div>${right}</button>`;
+}
+
+function render(){
+  const t=T[L], q=low($("q").value.trim()), tr=L==="tr";
+  document.documentElement.lang=L;
+  $("trB").setAttribute("aria-pressed",tr); $("enB").setAttribute("aria-pressed",!tr);
+  $("tag").textContent=ISLETME.slogan[L]; $("name").textContent=ISLETME.ad;
+  $("q").placeholder=t.ph; $("q").setAttribute("aria-label",t.search); $("cats").setAttribute("aria-label",t.cats);
+  $("wifiTx").textContent=t.wifi; $("infoTx").textContent=t.info;
+  $("demo").textContent = ISLETME.ornek ? t.demo : ""; $("demo").hidden=!ISLETME.ornek;
+  $("featT").textContent=t.feat; $("galT").textContent=t.gal;
+  $("fT").textContent=t.fT; $("fX").textContent=t.fX; $("waTx").textContent=t.wa; $("mapTx").textContent=t.map;
+  $("waA").href="https://wa.me/"+ISLETME.whatsapp; $("mapA").href=ISLETME.harita; $("igA").href=ISLETME.instagram;
+  $("addr").textContent=ISLETME.adres; $("hours").textContent=`${t.hours} ${ISLETME.acilis}–${ISLETME.kapanis}`; $("credit").textContent=t.credit;
+  status();
+
+  $("promo").innerHTML = KAMPANYA.map(k=>`<article><small>${esc(k.kicker[L])}</small><b>${esc(k[L][0])}</b><span>${esc(k[L][1])}</span></article>`).join("");
+
+  const feats = Object.values(ALL).filter(i=>i[5].includes("pop") && i[6]);
+  $("feat").innerHTML = feats.map(i=>`<button class="fcard" data-k="${i.key}"><img src="${esc(i[6])}" alt="" loading="lazy"><div><b>${esc(nm(i))}</b><span>${tl(i[4])}</span></div></button>`).join("");
+
+  let html="", any=false;
+  MENU.forEach(c=>{
+    const rows=c.items.filter(i=>!q||low(i[0]+" "+i[1]+" "+i[2]+" "+i[3]).includes(q));
+    if(!rows.length) return; any=true;
+    html+=`<section class="sec" id="${c.id}"><h2>${esc(tr?c.tr:c.en)}</h2><div class="list">${rows.map(itemHtml).join("")}</div></section>`;
+  });
+  $("menu").innerHTML = any ? html : `<p class="empty">${t.none}</p>`;
+  $("featS").hidden=!!q; $("promo").hidden=!!q; $("mekan").hidden=!!q;
+
+  $("gal").innerHTML = GALERI.map((g,n)=>`<button data-g="${n}"><img src="${esc(g[0])}" alt="${esc(tr?g[1]:g[2])}" loading="lazy"><span>${esc(tr?g[1]:g[2])}</span></button>`).join("");
+  $("cats").innerHTML = MENU.map((c,n)=>`<a href="#${c.id}" class="${n===0?"on":""}">${esc(tr?c.tr:c.en)}</a>`).join("");
+  watch(); cartUi();
+}
+
+/* Kategori çubuğu kaydırmayı takip eder */
 let io;
 function watch(){
- if(io)io.disconnect();
- io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){
-  document.querySelectorAll(".cats a").forEach(a=>{const on=a.getAttribute("href")==="#"+en.target.id;a.classList.toggle("on",on);if(on)a.scrollIntoView({block:"nearest",inline:"center"})});
- }})},{rootMargin:"-130px 0px -65% 0px"});
- document.querySelectorAll("#menu section").forEach(s=>io.observe(s));
+  if(io) io.disconnect();
+  io=new IntersectionObserver(es=>es.forEach(en=>{ if(!en.isIntersecting) return;
+    document.querySelectorAll(".cats a").forEach(a=>{const on=a.getAttribute("href")==="#"+en.target.id;a.classList.toggle("on",on);if(on)a.scrollIntoView({block:"nearest",inline:"center",behavior:"smooth"})});
+  }),{rootMargin:"-130px 0px -60% 0px"});
+  document.querySelectorAll("#menu .sec").forEach(s=>io.observe(s));
 }
-function show(src,n,d,p){$("di").src=src;$("di").alt=n;$("dn").textContent=n;$("dd").textContent=d||"";$("dp").textContent=p||"";const dl=$("dlg");if(dl.showModal)dl.showModal();else dl.setAttribute("open","")}
-$("menu").addEventListener("click",e=>{const b=e.target.closest(".th");if(!b)return;const i=idx[b.dataset.k],tr=L==="tr";show(i[6],tr?i[0]:i[1],tr?i[2]:i[3],i[4]+" ₺")});
-$("gal").addEventListener("click",e=>{const f=e.target.closest("figure");if(!f)return;const g=G[f.dataset.g];show(g[0],L==="tr"?g[1]:g[2])});
-$("dx").addEventListener("click",()=>$("dlg").close());
-$("dlg").addEventListener("click",e=>{if(e.target===$("dlg"))$("dlg").close()});
-const step=d=>{const g=$("gal");g.scrollBy({left:d*g.clientWidth*.86,behavior:"smooth"})};
-$("gp").addEventListener("click",()=>step(-1));$("gn").addEventListener("click",()=>step(1));
+
+/* ---------- Ürün penceresi ---------- */
+let cur=null, curQ=1;
+function openItem(k){
+  const i=ALL[k], t=T[L]; cur=k; curQ=cart[k]||1;
+  $("dI").hidden=!i[6]; if(i[6]){$("dI").src=i[6];$("dI").alt=nm(i);}
+  $("dN").textContent=nm(i); $("dD").textContent=ds(i); $("dP").textContent=tl(i[4]);
+  $("dTags").innerHTML=tagsHtml(i);
+  $("dQ").textContent=curQ; $("dAdd").textContent=(cart[k]?t.update:t.add)+" · "+tl(i[4]*curQ);
+  $("itemD").showModal();
+}
+function stepItem(d){const i=ALL[cur];curQ=Math.max(cart[cur]?0:1,curQ+d);$("dQ").textContent=curQ;$("dAdd").textContent=(cart[cur]?T[L].update:T[L].add)+" · "+tl(i[4]*curQ)}
+$("dMinus").onclick=()=>stepItem(-1); $("dPlus").onclick=()=>stepItem(1);
+$("dAdd").onclick=()=>{ if(curQ>0) cart[cur]=curQ; else delete cart[cur]; save(); $("itemD").close(); render(); if(curQ>0) toast(T[L].added); };
+
+/* ---------- Liste ---------- */
+function save(){store.set("menuCart",cart)}
+function totals(){let n=0,s=0;for(const k in cart){n+=cart[k];s+=cart[k]*ALL[k][4]}return{n,s}}
+function cartUi(){
+  const {n,s}=totals(), t=T[L];
+  $("cartbar").classList.toggle("show",n>0);
+  $("cartN").textContent=n; $("cartL").textContent=t.list; $("cartT").textContent=tl(s);
+  $("cH").textContent=t.cH; $("cHint").textContent=t.hint; $("cTotL").textContent=t.tot; $("cTot").textContent=tl(s); $("cClear").textContent=t.clear;
+  $("cWaiter").textContent=$("cartD").classList.contains("waiter")?t.back:t.waiter;
+  $("cRows").innerHTML=Object.keys(cart).map(k=>{const i=ALL[k];return `<div class="crow"><div class="n"><b>${esc(nm(i))}</b><small>${tl(i[4])}</small></div><span class="wqty">× ${cart[k]}</span><div class="step"><button data-c="${k}" data-d="-1" aria-label="Azalt">−</button><span>${cart[k]}</span><button data-c="${k}" data-d="1" aria-label="Arttır">+</button></div></div>`}).join("");
+}
+$("cRows").onclick=e=>{const b=e.target.closest("[data-c]");if(!b)return;const k=b.dataset.c;cart[k]=(cart[k]||0)+Number(b.dataset.d);if(cart[k]<=0)delete cart[k];save();render();if(!totals().n)$("cartD").close()};
+$("cartB").onclick=()=>{$("cartD").classList.remove("waiter");cartUi();$("cartD").showModal()};
+$("cClear").onclick=()=>{cart={};save();$("cartD").close();render()};
+$("cWaiter").onclick=()=>{$("cartD").classList.toggle("waiter");cartUi()};
+
+/* ---------- Olaylar ---------- */
+document.addEventListener("click",e=>{
+  const it=e.target.closest(".item,.fcard"); if(it){openItem(it.dataset.k);return}
+  const g=e.target.closest("#gal button"); if(g){const x=GALERI[g.dataset.g];$("gI").src=x[0];$("gI").alt=L==="tr"?x[1]:x[2];$("gN").textContent=L==="tr"?x[1]:x[2];$("galD").showModal();return}
+  if(e.target.closest("[data-close]")){e.target.closest("dialog").close();return}
+  if(e.target.tagName==="DIALOG") e.target.close();
+});
+$("cats").addEventListener("click",e=>{const a=e.target.closest("a");if(!a)return;e.preventDefault();const s=$(a.getAttribute("href").slice(1));if(s)s.scrollIntoView({behavior:"smooth",block:"start"})});
+$("trB").onclick=()=>{L="tr";store.set("menuLang",L);render()};
+$("enB").onclick=()=>{L="en";store.set("menuLang",L);render()};
+$("q").addEventListener("input",render);
+$("wifiB").onclick=async()=>{const w=ISLETME.wifi;try{await navigator.clipboard.writeText(w.sifre);toast(T[L].copied+w.sifre)}catch(e){toast(w.ad+" · "+w.sifre)}};
+setInterval(status,60000);
 render();
-}
 </script>
 </body>
 </html>
