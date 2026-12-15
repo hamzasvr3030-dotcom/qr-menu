@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Nar Kahve · QR Menü</title>
-<meta name="claude:search" content="Telefonda açılan, fotoğraflı ve fiyatlı örnek bir kafe QR menüsü. Kategoriler arasında gezilir, ürün aranır, Türkçe ve İngilizce arasında geçilir, ürünler bir listeye eklenip garsona gösterilir. Nar kırmızısı tonlar, kilim üstünde çay fotoğraflı kapak; dijital menü, QR kod menüsü.">
+<meta name="claude:search" content="Telefonda açılan, fotoğraflı ve fiyatlı örnek bir kafe QR menüsü. Kategoriler arasında gezilir, ürün aranır, Türkçe ve İngilizce arasında geçilir, ürünler bir listeye eklenip garsona gösterilir; her ürünün kalori ve alerjen bilgisi var, alerjene göre filtrelenebilir. Nar kırmızısı tonlar, kilim üstünde çay fotoğraflı kapak; dijital menü, QR kod menüsü.">
 <meta name="description" content="Nar Kahve dijital menüsü: fotoğraflı ürünler, fiyatlar, kampanyalar. Türkçe ve İngilizce.">
 <meta name="theme-color" content="#7d1427">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Ccircle cx='60' cy='68' r='44' fill='%23c8243f'/%3E%3Cpath d='M47 26h26l-4 11H51z' fill='%237d1427'/%3E%3C/svg%3E">
@@ -121,6 +121,17 @@ main{padding-bottom:120px}
 .qty{position:absolute;left:6px;top:6px;min-width:24px;height:24px;padding:0 6px;border-radius:99px;background:var(--nar);color:#fff;font-size:13px;font-weight:600;display:grid;place-items:center}
 .noph .qty{position:static;margin:0 auto 4px;width:max-content}
 .empty{padding:40px 0;color:var(--mute);text-align:center}
+.kc{font-size:13px;color:var(--mute);white-space:nowrap}
+.algf{display:flex;gap:8px;align-items:center;overflow-x:auto;scrollbar-width:none;margin:18px -16px 0;padding:0 16px}
+.algf::-webkit-scrollbar{display:none}
+.algf>span{flex:none;font-size:14px;color:var(--mute)}
+.algf button{flex:none;height:36px;padding:0 12px;border-radius:99px;border:1px dashed var(--line);background:none;font-size:14px}
+.algf button[aria-pressed=true]{border-style:solid;border-color:var(--nar);background:var(--nar-soft);text-decoration:line-through;text-decoration-color:var(--nar)}
+.anote{font-size:13px;color:var(--mute);margin:18px 0 0}
+.nut{display:grid;gap:6px;margin-top:4px;padding:12px;border-radius:12px;background:var(--nar-soft)}
+.nut div{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:14px}
+.nut b{font-weight:600}
+.al{font-size:13px;padding:2px 9px;border-radius:99px;background:var(--card);border:1px solid var(--line)}
 
 /* ---------- Galeri ---------- */
 .gal{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:12px -16px 0;padding:0 16px 4px;scrollbar-width:none}
@@ -234,7 +245,9 @@ dialog::backdrop{background:rgba(10,4,6,.6)}
     <h2 id="featT"></h2>
     <div class="fscroll" id="feat"></div>
   </section>
+  <div class="algf" id="algf" role="group"></div>
   <div id="menu"></div>
+  <p class="anote" id="anote"></p>
   <section class="sec" id="mekan">
     <h2 id="galT"></h2>
     <div class="gal" id="gal"></div>
@@ -266,6 +279,7 @@ dialog::backdrop{background:rgba(10,4,6,.6)}
     <div class="tags" id="dTags"></div>
     <p id="dD"></p>
     <span class="price" id="dP"></span>
+    <div class="nut"><div><b id="dKl"></b><span id="dK"></span></div><div><b id="dAl"></b><span id="dA" style="display:contents"></span></div></div>
     <div class="drow">
       <div class="step"><button id="dMinus" aria-label="Azalt">−</button><span id="dQ">1</span><button id="dPlus" aria-label="Arttır">+</button></div>
       <button class="big" id="dAdd"></button>
@@ -311,32 +325,35 @@ const ISLETME = {
   ornek: true                                   // gerçek işletmede false yap
 };
 
-/* Kategoriler ve ürünler: [TR ad, EN ad, TR açıklama, EN açıklama, fiyat, etiketler, fotoğraf] */
+/* Kategoriler ve ürünler:
+   [TR ad, EN ad, TR açıklama, EN açıklama, fiyat, etiketler, fotoğraf (yoksa null), kalori (kcal), alerjenler]
+   Etiketler: pop (popüler), veg (vejetaryen), new (yeni)
+   Alerjenler: g gluten, s süt, y yumurta, k kuruyemiş, su susam, so soya  */
 const MENU = [
  {id:"sicak", tr:"Sıcak içecekler", en:"Hot drinks", items:[
-  ["Çay","Tea","Demlikte taze demlenmiş, ince belli bardakta","Freshly brewed, served in a tulip glass",30,["pop"],"img/cay.webp"],
-  ["Menengiç kahvesi","Menengiç coffee","Diyarbakır usulü, sütle pişirilmiş","Local terebinth coffee cooked with milk",140,["pop"]],
-  ["Türk kahvesi","Turkish coffee","Közde pişirilir, lokum ile","Slow-brewed, served with Turkish delight",120,[],"img/turkkahvesi.webp"],
-  ["Latte","Latte","Çift shot espresso ve kadifemsi süt","Double espresso with velvety milk",160,[],"img/latte.webp"],
-  ["Filtre kahve","Filter coffee","Günün çekirdeği","Bean of the day",130,[]],
-  ["Salep","Salep","Tarçın ve fındık ile","With cinnamon and hazelnut",150,["new"]]]},
+  ["Çay","Tea","Demlikte taze demlenmiş, ince belli bardakta","Freshly brewed, served in a tulip glass",30,["pop"],"img/cay.webp",2,[]],
+  ["Menengiç kahvesi","Menengiç coffee","Diyarbakır usulü, sütle pişirilmiş","Local terebinth coffee cooked with milk",140,["pop"],null,180,["s","k"]],
+  ["Türk kahvesi","Turkish coffee","Közde pişirilir, lokum ile","Slow-brewed, served with Turkish delight",120,[],"img/turkkahvesi.webp",70,[]],
+  ["Latte","Latte","Çift shot espresso ve kadifemsi süt","Double espresso with velvety milk",160,[],"img/latte.webp",190,["s"]],
+  ["Filtre kahve","Filter coffee","Günün çekirdeği","Bean of the day",130,[],null,5,[]],
+  ["Salep","Salep","Tarçın ve fındık ile","With cinnamon and hazelnut",150,["new"],null,230,["s","k"]]]},
  {id:"soguk", tr:"Soğuk içecekler", en:"Cold drinks", items:[
-  ["Ice latte","Iced latte","Buz, espresso ve soğuk süt","Espresso and cold milk over ice",170,[],"img/icelatte.webp"],
-  ["Ev yapımı limonata","Homemade lemonade","Taze limon ve nane","Fresh lemon and mint",120,["veg"],"img/limonata.webp"],
-  ["Dut şerbeti","Mulberry sherbet","Diyarbakır usulü, buz gibi","Diyarbakır style, ice-cold",110,["pop","veg"]],
-  ["Ayran","Ayran","Yayık ayranı","Churned yoghurt drink",50,["veg"]]]},
+  ["Ice latte","Iced latte","Buz, espresso ve soğuk süt","Espresso and cold milk over ice",170,[],"img/icelatte.webp",150,["s"]],
+  ["Ev yapımı limonata","Homemade lemonade","Taze limon ve nane","Fresh lemon and mint",120,["veg"],"img/limonata.webp",140,[]],
+  ["Dut şerbeti","Mulberry sherbet","Diyarbakır usulü, buz gibi","Diyarbakır style, ice-cold",110,["pop","veg"],null,120,[]],
+  ["Ayran","Ayran","Yayık ayranı","Churned yoghurt drink",50,["veg"],null,90,["s"]]]},
  {id:"kahvalti", tr:"Kahvaltı", en:"Breakfast", items:[
-  ["Serpme kahvaltı (2 kişilik)","Breakfast spread (for 2)","Peynir çeşitleri, zeytin, bal-kaymak, sucuklu yumurta, sınırsız çay","Cheeses, olives, honey & cream, eggs with sucuk, unlimited tea",700,["pop"],"img/kahvalti.webp"],
-  ["Menemen","Menemen","Domates, biber, yumurta; sıcak sahanda","Tomato, pepper and egg in a hot pan",170,["veg"],"img/menemen.webp"],
-  ["Kavurmalı yumurta","Eggs with kavurma","Sahanda, köy yumurtası","Pan-fried free-range eggs",230,[]]]},
+  ["Serpme kahvaltı (2 kişilik)","Breakfast spread (for 2)","Peynir çeşitleri, zeytin, bal-kaymak, sucuklu yumurta, sınırsız çay","Cheeses, olives, honey & cream, eggs with sucuk, unlimited tea",700,["pop"],"img/kahvalti.webp",1650,["g","s","y","k","su"]],
+  ["Menemen","Menemen","Domates, biber, yumurta; sıcak sahanda","Tomato, pepper and egg in a hot pan",170,["veg"],"img/menemen.webp",320,["y"]],
+  ["Kavurmalı yumurta","Eggs with kavurma","Sahanda, köy yumurtası","Pan-fried free-range eggs",230,[],null,430,["y"]]]},
  {id:"atistirmalik", tr:"Tost ve atıştırmalık", en:"Toasts & snacks", items:[
-  ["Kaşarlı tost","Cheese toast","Patates kızartmasıyla","With fries",150,["veg"]],
-  ["Karışık tost","Mixed toast","Sucuk ve kaşar","Sucuk and cheese",180,[]],
-  ["Patates kızartması","French fries","Porsiyon","Portion",110,["veg"]]]},
+  ["Kaşarlı tost","Cheese toast","Patates kızartmasıyla","With fries",150,["veg"],null,520,["g","s"]],
+  ["Karışık tost","Mixed toast","Sucuk ve kaşar","Sucuk and cheese",180,[],null,610,["g","s"]],
+  ["Patates kızartması","French fries","Porsiyon","Portion",110,["veg"],null,380,[]]]},
  {id:"tatli", tr:"Tatlılar", en:"Desserts", items:[
-  ["San Sebastian","Basque cheesecake","Dışı karamelize, içi kremamsı","Caramelised top, creamy centre",210,["pop","new"],"img/sansebastian.webp"],
-  ["Künefe","Künefe","Antep fıstıklı, sıcak servis","Served hot, with pistachio",220,["pop"]],
-  ["Burma kadayıf","Burma kadayıf","Cevizli","With walnuts",200,[]]]}
+  ["San Sebastian","Basque cheesecake","Dışı karamelize, içi kremamsı","Caramelised top, creamy centre",210,["pop","new"],"img/sansebastian.webp",450,["g","s","y"]],
+  ["Künefe","Künefe","Antep fıstıklı, sıcak servis","Served hot, with pistachio",220,["pop"],null,620,["g","s","k"]],
+  ["Burma kadayıf","Burma kadayıf","Cevizli","With walnuts",200,[],null,480,["g","k"]]]}
 ];
 
 const KAMPANYA = [
@@ -348,13 +365,17 @@ const KAMPANYA = [
 const GALERI = [["img/mekan-ic.webp","İç salon","Indoor hall"],["img/mekan-salon.webp","Pencere kenarı","By the window"],["img/mekan-cephe.webp","Akşam girişi","Evening entrance"]];
 
 /* ========================================================= */
+const ALERJEN = {
+ g:{tr:"Gluten",en:"Gluten"}, s:{tr:"Süt",en:"Milk"}, y:{tr:"Yumurta",en:"Egg"},
+ k:{tr:"Kuruyemiş",en:"Nuts"}, su:{tr:"Susam",en:"Sesame"}, so:{tr:"Soya",en:"Soy"}
+};
 const T = {
  tr:{open:"Açık",closed:"Kapalı",opens:"açılış",closes:"kapanış",ph:"Menüde ara: latte, menemen…",none:"Aradığınız ürün bulunamadı.",feat:"En çok tercih edilenler",gal:"Mekânımız",pop:"Popüler",veg:"Vejetaryen",new:"Yeni",
-     wifi:"Wi‑Fi",info:"Konum",demo:"Bu bir örnek menüdür; işletme, ürünler ve fiyatlar temsilidir.",fT:"Bize ulaşın",fX:"Paket sipariş ve rezervasyon için WhatsApp'tan yazabilirsiniz.",wa:"WhatsApp ile yaz",map:"Yol tarifi",hours:"Her gün",credit:"QR menü: Hamza SEVER",
-     add:"Listeme ekle",update:"Listeyi güncelle",list:"Listem",item:"ürün",cH:"Listem",hint:"Bu liste sipariş değildir. Seçtiklerinizi garsona göstermeniz yeterli.",tot:"Toplam",clear:"Temizle",waiter:"Garsona göster",back:"Düzenle",added:"Listeye eklendi",copied:"Wi‑Fi şifresi kopyalandı: ",cats:"Kategoriler",search:"Menüde ara"},
+     wifi:"Wi‑Fi",info:"Konum",demo:"Bu bir örnek menüdür; işletme, ürünler, fiyatlar, kalori ve alerjen bilgileri temsilidir.",fT:"Bize ulaşın",fX:"Paket sipariş ve rezervasyon için WhatsApp'tan yazabilirsiniz.",wa:"WhatsApp ile yaz",map:"Yol tarifi",hours:"Her gün",credit:"QR menü: Hamza SEVER",
+     add:"Listeme ekle",update:"Listeyi güncelle",list:"Listem",item:"ürün",cH:"Listem",hint:"Bu liste sipariş değildir. Seçtiklerinizi garsona göstermeniz yeterli.",tot:"Toplam",clear:"Temizle",waiter:"Garsona göster",back:"Düzenle",added:"Listeye eklendi",copied:"Wi‑Fi şifresi kopyalandı: ",cats:"Kategoriler",search:"Menüde ara",kcal:"kcal",nutr:"Besin bilgisi",alg:"Alerjenler",noalg:"Bilinen alerjen içermez",exc:"İçermesin:",note:"Kalori değerleri bir porsiyon içindir ve yaklaşıktır. Alerjen sorularınız için personelimize danışabilirsiniz.",filt:"filtre"},
  en:{open:"Open",closed:"Closed",opens:"opens",closes:"closes",ph:"Search: latte, menemen…",none:"No matching items.",feat:"Most loved",gal:"Our place",pop:"Popular",veg:"Vegetarian",new:"New",
-     wifi:"Wi‑Fi",info:"Location",demo:"This is a sample menu; the business, items and prices are illustrative.",fT:"Get in touch",fX:"Message us on WhatsApp for takeaway and reservations.",wa:"Message on WhatsApp",map:"Directions",hours:"Daily",credit:"QR menu: Hamza SEVER",
-     add:"Add to my list",update:"Update list",list:"My list",item:"items",cH:"My list",hint:"This list is not an order. Just show it to your waiter.",tot:"Total",clear:"Clear",waiter:"Show to waiter",back:"Edit",added:"Added to your list",copied:"Wi‑Fi password copied: ",cats:"Categories",search:"Search the menu"}
+     wifi:"Wi‑Fi",info:"Location",demo:"This is a sample menu; the business, items, prices, calories and allergens are illustrative.",fT:"Get in touch",fX:"Message us on WhatsApp for takeaway and reservations.",wa:"Message on WhatsApp",map:"Directions",hours:"Daily",credit:"QR menu: Hamza SEVER",
+     add:"Add to my list",update:"Update list",list:"My list",item:"items",cH:"My list",hint:"This list is not an order. Just show it to your waiter.",tot:"Total",clear:"Clear",waiter:"Show to waiter",back:"Edit",added:"Added to your list",copied:"Wi‑Fi password copied: ",cats:"Categories",search:"Search the menu",kcal:"kcal",nutr:"Nutrition",alg:"Allergens",noalg:"No known allergens",exc:"Exclude:",note:"Calories are per serving and approximate. Please ask our staff about allergens.",filt:"filter"}
 };
 
 const $ = id => document.getElementById(id);
@@ -369,6 +390,7 @@ MENU.forEach(c => c.items.forEach((i,n) => { i.key = c.id + "-" + n; ALL[i.key] 
 
 let L = store.get("menuLang","tr"); if(!T[L]) L="tr";
 let cart = store.get("menuCart",{});
+let exc = store.get("menuExc",[]).filter(a=>ALERJEN[a]);
 Object.keys(cart).forEach(k => { if(!ALL[k] || !(cart[k] > 0)) delete cart[k]; });
 
 const nm = i => L==="tr" ? i[0] : i[1];
@@ -393,7 +415,7 @@ function itemHtml(i){
   const right = i[6]
     ? `<div class="ph"><img src="${esc(i[6])}" alt="" loading="lazy">${qb}<span class="add" aria-hidden="true">+</span></div>`
     : `<div class="noph">${qb}<span class="add" aria-hidden="true">+</span></div>`;
-  return `<button class="item" data-k="${i.key}" aria-label="${n}, ${tl(i[4])}"><div class="tx"><b>${n}</b><p>${esc(ds(i))}</p><div class="pr"><span class="price">${tl(i[4])}</span>${tagsHtml(i)}</div></div>${right}</button>`;
+  return `<button class="item" data-k="${i.key}" aria-label="${n}, ${tl(i[4])}"><div class="tx"><b>${n}</b><p>${esc(ds(i))}</p><div class="pr"><span class="price">${tl(i[4])}</span><span class="kc">${i[7]} ${T[L].kcal}</span>${tagsHtml(i)}</div></div>${right}</button>`;
 }
 
 function render(){
@@ -417,11 +439,14 @@ function render(){
 
   let html="", any=false;
   MENU.forEach(c=>{
-    const rows=c.items.filter(i=>!q||low(i[0]+" "+i[1]+" "+i[2]+" "+i[3]).includes(q));
+    const rows=c.items.filter(i=>(!q||low(i[0]+" "+i[1]+" "+i[2]+" "+i[3]).includes(q)) && !i[8].some(a=>exc.includes(a)));
     if(!rows.length) return; any=true;
     html+=`<section class="sec" id="${c.id}"><h2>${esc(tr?c.tr:c.en)}</h2><div class="list">${rows.map(itemHtml).join("")}</div></section>`;
   });
   $("menu").innerHTML = any ? html : `<p class="empty">${t.none}</p>`;
+  $("algf").setAttribute("aria-label",t.alg+" "+t.filt);
+  $("algf").innerHTML=`<span>${t.exc}</span>`+Object.keys(ALERJEN).map(a=>`<button data-a="${a}" aria-pressed="${exc.includes(a)}">${esc(ALERJEN[a][L])}</button>`).join("");
+  $("anote").textContent=t.note;
   $("featS").hidden=!!q; $("promo").hidden=!!q; $("mekan").hidden=!!q;
 
   $("gal").innerHTML = GALERI.map((g,n)=>`<button data-g="${n}"><img src="${esc(g[0])}" alt="${esc(tr?g[1]:g[2])}" loading="lazy"><span>${esc(tr?g[1]:g[2])}</span></button>`).join("");
@@ -446,6 +471,8 @@ function openItem(k){
   $("dI").hidden=!i[6]; if(i[6]){$("dI").src=i[6];$("dI").alt=nm(i);}
   $("dN").textContent=nm(i); $("dD").textContent=ds(i); $("dP").textContent=tl(i[4]);
   $("dTags").innerHTML=tagsHtml(i);
+  $("dKl").textContent=t.nutr+":"; $("dK").textContent="≈ "+i[7].toLocaleString("tr-TR")+" "+t.kcal; $("dAl").textContent=t.alg+":";
+  $("dA").innerHTML=i[8].length?i[8].map(a=>`<span class="al">${esc(ALERJEN[a][L])}</span>`).join(""):`<span>${t.noalg}</span>`;
   $("dQ").textContent=curQ; $("dAdd").textContent=(cart[k]?t.update:t.add)+" · "+tl(i[4]*curQ);
   $("itemD").showModal();
 }
@@ -477,6 +504,7 @@ document.addEventListener("click",e=>{
   if(e.target.tagName==="DIALOG") e.target.close();
 });
 $("cats").addEventListener("click",e=>{const a=e.target.closest("a");if(!a)return;e.preventDefault();const s=$(a.getAttribute("href").slice(1));if(s)s.scrollIntoView({behavior:"smooth",block:"start"})});
+$("algf").addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b)return;const a=b.dataset.a;exc=exc.includes(a)?exc.filter(x=>x!==a):[...exc,a];store.set("menuExc",exc);render()});
 $("trB").onclick=()=>{L="tr";store.set("menuLang",L);render()};
 $("enB").onclick=()=>{L="en";store.set("menuLang",L);render()};
 $("q").addEventListener("input",render);
